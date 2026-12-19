@@ -1,4 +1,4 @@
-# KINEMIX — starter website
+# KINEMIX 
 
 A responsive Next.js foundation for Kinemix, a mechatronics learning and community platform.
 
