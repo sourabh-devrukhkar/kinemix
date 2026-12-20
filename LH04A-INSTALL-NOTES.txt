@@ -39,3 +39,7 @@ New routes:
 Recommended branch: knowledge-library-lh04a
 Cloudflare build command: npx next build
 Output directory: out
+
+BUILD ERROR CORRECTION
+Removed duplicate COLLECTIONS declarations in both dynamic collection page files.
+Replace the two files in the existing knowledge-library-lh04a branch with these corrected versions.
