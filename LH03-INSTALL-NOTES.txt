@@ -1,0 +1,36 @@
+KINEMIX LH-03 PILOT PACKAGE
+==========================
+
+What this adds
+- A static lesson route: /lessons/EL-M01-C01-L01
+- Electronics pilot lesson content in content/electronics/
+- Reusable lesson viewer component in app/components/lesson/
+- A five-question client-side knowledge check with feedback and score
+- A Learning Hub hero link to the pilot lesson
+- Responsive lesson styling appended to app/globals.css
+
+What it does not add
+- Accounts or cloud-synced progress
+- AI mentor integration
+- A complete lesson catalogue or next lesson
+- External video or simulation embeds
+
+Integration
+This package is based on the uploaded KINEMIX project. It retains existing files and adds:
+- app/lessons/[lessonId]/page.tsx
+- app/components/lesson/LessonViewer.tsx
+- content/electronics/EL-M01-C01-L01.ts
+- LH03-INSTALL-NOTES.txt
+It also makes two small edits to existing files:
+- app/learning/page.tsx: adds the pilot lesson link
+- app/globals.css: appends LH-03 styles
+
+Keep the current project backup and use a new GitHub branch, for example:
+lesson-engine-v1
+
+After uploading/replacing the package contents in the branch, commit and wait for the Cloudflare preview build. Test:
+1. /learning and the new “Try the pilot lesson” link
+2. /lessons/EL-M01-C01-L01
+3. all five quiz questions and feedback
+4. mobile layout
+5. homepage, all nine domain pages, and Learning Hub regression
