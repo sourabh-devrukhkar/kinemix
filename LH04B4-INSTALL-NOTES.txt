@@ -1,0 +1,34 @@
+KINEMIX — LH-04B4 INSTALL NOTES
+
+Feature: Knowledge Article Viewer and URL Routing
+Route: /knowledge/articles/[slug]
+Pilot article URL: /knowledge/articles/introduction-to-electrical-quantities
+
+WHAT THIS PACKAGE ADDS
+- A static-export-compatible Next.js article route.
+- Article metadata, level, reading time, tags and section navigation.
+- Reusable LH-04B3 ContentBlockList rendering for each article section.
+- Learning outcomes, prerequisites, references, relationship cards and linked lesson navigation.
+- A visible pilot-article link on the Knowledge Library homepage.
+- Responsive dark-theme article viewer styling.
+
+CONTENT STATUS
+The pilot Electronics article remains status "draft". It is included in static generation as a preview and displays a clear draft / not-yet-reviewed notice. It is not represented as approved or formally published.
+
+PRESERVED
+- Both existing knowledge type/schema systems.
+- LH-04B2 loader, validation and article content.
+- LH-04B3 content block components.
+- Existing Next.js static export and Cloudflare Pages configuration.
+- Existing routes and source files.
+
+GITHUB / CLOUDFLARE WORKFLOW
+1. Extract this complete ZIP.
+2. Upload/replace the included project files on a new GitHub branch named knowledge-article-viewer-lh04b4.
+3. Keep the existing project root and folder structure.
+4. Wait for the Cloudflare branch preview build.
+5. Test /knowledge/articles/introduction-to-electrical-quantities and existing pages.
+6. Merge to main only after preview testing passes.
+7. Verify the production deployment.
+
+No Cloudflare build settings changes are required.
