@@ -1,0 +1,26 @@
+KINEMIX LH-04B1 — INSTALL NOTES
+
+What this milestone adds:
+- lib/knowledge/types.ts: TypeScript contracts for knowledge articles, sections,
+  content blocks, references, relationships, statuses and summary metadata.
+- lib/knowledge/schema.ts: schema version and canonical allowed-value constants,
+  plus the Electronics pilot article metadata.
+
+Scope boundary:
+- LH-04B1 defines the data structure only.
+- It does not add article content, runtime validation, content loading, article
+  pages, relationship navigation, or Knowledge Library UI changes. Those belong
+  to later LH-04B milestones.
+- Existing project files and routes are retained.
+
+Pilot article identity:
+- ID: EL-KB-M01-001
+- Slug: introduction-to-electrical-quantities
+- Lesson link: EL-M01-C01-L01
+
+Installation:
+1. Extract this ZIP.
+2. Upload/replace the included project files in your GitHub feature branch,
+   preserving the existing repository structure.
+3. Commit the changes and wait for the Cloudflare Pages preview build.
+4. Test the preview build before merging into main.
