@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContentBlockList } from '../../../components/knowledge';
 import { getKnowledgeArticleBySlug, getKnowledgeArticleById, getKnowledgeArticleSlugs } from '../../../../lib/knowledge-articles/loader';
+import { groupArticleRelationships } from '../../../../lib/knowledge-articles/relationships';
 
 type ArticlePageProps = { params: { slug: string } };
 
@@ -38,12 +39,14 @@ export default function KnowledgeArticlePage({ params }: ArticlePageProps) {
   const article = getKnowledgeArticleBySlug(params.slug, { includeUnpublished: true });
   if (!article) notFound();
 
-  const relatedArticles = article.relationships
-    .map((relationship) => ({
+  const relationshipGroups = groupArticleRelationships(article.relationships).map((group) => ({
+    ...group,
+    items: group.items.map((relationship) => ({
       relationship,
       article: getKnowledgeArticleById(relationship.articleId, { includeUnpublished: true }),
-    }))
-    .filter((item) => Boolean(item.article));
+    })),
+  }));
+  const hasRelationships = article.relationships.length > 0;
 
   return (
     <main className="knowledge-page kb-article-page">
@@ -132,22 +135,40 @@ export default function KnowledgeArticlePage({ params }: ArticlePageProps) {
               </section>
             ) : null}
 
-            {relatedArticles.length ? (
-              <section className="kb-article-section">
-                <div className="kb-section-index">KEEP EXPLORING</div>
-                <h2>Connected knowledge</h2>
-                <div className="kb-related-grid">
-                  {relatedArticles.map(({ relationship, article: related }) => related ? (
-                    <Link className="kb-related-card" href={`/knowledge/articles/${related.slug}`} key={`${relationship.type}-${related.id}`}>
-                      <span>{relationship.label || relationship.type.replace('-', ' ')}</span>
-                      <strong>{related.title}</strong>
-                      <small>{relationship.description || related.summary}</small>
-                      <b>Open article ↗</b>
-                    </Link>
-                  ) : null)}
+            <section className="kb-article-section kb-relationship-section">
+              <div className="kb-section-index">KEEP EXPLORING</div>
+              <h2>Connected knowledge</h2>
+              <p className="kb-section-summary">Explore prerequisite, related, foundation, application and advanced topics. Connections appear here as their target articles are added and verified.</p>
+              {hasRelationships ? relationshipGroups.filter((group) => group.items.length > 0).map((group) => (
+                <div className="kb-relationship-group" key={group.type}>
+                  <h3>{group.title}</h3>
+                  <div className="kb-related-grid">
+                    {group.items.map(({ relationship, article: related }) => (
+                      related ? (
+                        <Link className="kb-related-card" href={`/knowledge/articles/${related.slug}`} key={`${relationship.type}-${related.id}`}>
+                          <span>{relationship.label || group.title}</span>
+                          <strong>{related.title}</strong>
+                          <small>{relationship.description || related.summary}</small>
+                          <b>Open article ↗</b>
+                        </Link>
+                      ) : (
+                        <div className="kb-related-card kb-related-pending" key={`${relationship.type}-${relationship.articleId}`}>
+                          <span>{relationship.label || group.title}</span>
+                          <strong>{relationship.articleId}</strong>
+                          <small>{relationship.description || 'This topic is mapped, but its article is not available yet.'}</small>
+                          <b>Article coming later</b>
+                        </div>
+                      )
+                    ))}
+                  </div>
                 </div>
-              </section>
-            ) : null}
+              )) : (
+                <div className="kb-relationship-empty">
+                  <strong>Topic connections are being mapped.</strong>
+                  <p>This article's prerequisite and cross-domain relationships will appear here after they have been added and reviewed. No connections are assumed automatically.</p>
+                </div>
+              )}
+            </section>
 
             <section className="kb-article-footer">
               <div>
