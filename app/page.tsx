@@ -34,6 +34,7 @@ export default function Home() {
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
           <a href="#domains" onClick={() => setMenuOpen(false)}>Explore</a>
           <a href="/learning" onClick={() => setMenuOpen(false)}>Learning Hub</a>
+          <a href="/knowledge" onClick={() => setMenuOpen(false)}>Knowledge Library</a>
           <a href="#pathways" onClick={() => setMenuOpen(false)}>Learning paths</a>
           <a href="#lab" onClick={() => setMenuOpen(false)}>The lab</a>
           <a href="#community" onClick={() => setMenuOpen(false)}>Community</a>

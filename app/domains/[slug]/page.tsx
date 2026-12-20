@@ -20,6 +20,7 @@ export default function DomainPage({ params }: { params: { slug: string } }) {
         <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
         <nav className="nav-links domain-detail-nav">
           <Link href="/#domains">Explore</Link>
+          <Link href="/knowledge">Knowledge Library</Link>
           <Link href="/#pathways">Learning paths</Link>
           <Link href="/#lab">The lab</Link>
           <Link href="/#community">Community</Link>

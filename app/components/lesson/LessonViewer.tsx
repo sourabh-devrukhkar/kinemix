@@ -13,7 +13,7 @@ export default function LessonViewer() {
     <main className="lesson-page">
       <header className="nav-wrap">
         <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
-        <nav className="nav-links"><Link href="/learning">Learning Hub</Link><Link href="/domains/electronics">Electronics</Link><Link href="/">Home</Link></nav>
+        <nav className="nav-links"><Link href="/learning">Learning Hub</Link><Link href="/knowledge">Knowledge Library</Link><Link href="/domains/electronics">Electronics</Link><Link href="/">Home</Link></nav>
         <Link className="nav-cta" href="/learning">Learning Hub <span>↗</span></Link>
       </header>
       <div className="lesson-shell">

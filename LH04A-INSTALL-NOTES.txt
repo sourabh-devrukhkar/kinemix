@@ -1,0 +1,45 @@
+KINEMIX LH-04A — KNOWLEDGE LIBRARY FOUNDATION
+================================================
+
+Added:
+- /knowledge — Knowledge Library homepage
+- /knowledge/domains/<slug> — nine domain collection pages
+- /knowledge/foundations/<slug> — six shared foundation collection pages
+- lib/knowledge.ts — structured collection metadata
+- Knowledge Library navigation links from the homepage, Learning Hub, domain pages and lesson viewer
+- Responsive dark-theme styling appended to app/globals.css
+
+This milestone establishes collection navigation and topic maps. It does NOT yet contain full knowledge articles, live search, article-level content, database, accounts or progress tracking. Those are later LH-04 milestones.
+
+Preserved:
+- Existing homepage and its domain explorer
+- Existing nine domain pages and their data
+- Learning Hub
+- Electronics pilot lesson and LessonViewer
+- Next.js and Cloudflare static export configuration
+
+New routes:
+- /knowledge
+- /knowledge/domains/mechanical-engineering
+- /knowledge/domains/electronics
+- /knowledge/domains/electrical-engineering
+- /knowledge/domains/computer-science
+- /knowledge/domains/robotics
+- /knowledge/domains/automation
+- /knowledge/domains/artificial-intelligence
+- /knowledge/domains/control-systems
+- /knowledge/domains/internet-of-things
+- /knowledge/foundations/mathematics-for-engineering
+- /knowledge/foundations/physics-for-engineering
+- /knowledge/foundations/programming-and-computational-thinking
+- /knowledge/foundations/electronics-and-digital-technology
+- /knowledge/foundations/computer-systems-and-networks
+- /knowledge/foundations/engineering-design-and-research
+
+Recommended branch: knowledge-library-lh04a
+Cloudflare build command: npx next build
+Output directory: out
+
+FINAL CLEAN REPAIR
+Rebuilt both dynamic route files from the original LH-04A package, explicitly removed all duplicate COLLECTIONS declarations, and set the route-specific isFoundation flag.
+This package is the complete project. Replace branch contents with the contents of its kin emix-main folder (folder name is kinemix-main).
