@@ -1,0 +1,34 @@
+KINEMIX LH-04B2 — CONTENT LOADER AND VALIDATION
+
+This package adds a static TypeScript knowledge-article content registry, article lookup helpers, and validation utilities.
+
+NEW FILES
+- lib/knowledge-articles/types.ts
+- lib/knowledge-articles/schema.ts
+- lib/knowledge-articles/validation.ts
+- lib/knowledge-articles/loader.ts
+- lib/knowledge-articles/index.ts
+- content/knowledge/electronics/EL-KB-M01-001.ts
+
+IMPORTANT EXISTING-PROJECT COMPATIBILITY NOTE
+The current project already contains lib/knowledge.ts, which supplies the Knowledge Library collection data. A directory named lib/knowledge cannot coexist with that file on all development environments. Therefore, the new article infrastructure is placed in lib/knowledge-articles. The existing lib/knowledge.ts is preserved unchanged.
+
+PILOT ARTICLE
+ID: EL-KB-M01-001
+Slug: introduction-to-electrical-quantities
+Related lesson: EL-M01-C01-L01
+Status: draft (not publicly published)
+
+LOADER USAGE
+import { getKnowledgeArticleBySlug, validateKnowledgeLibrary } from '@/lib/knowledge-articles';
+
+const article = getKnowledgeArticleBySlug('introduction-to-electrical-quantities', { includeUnpublished: true });
+const validation = validateKnowledgeLibrary();
+
+The default loader returns published articles only. Use includeUnpublished: true for authoring and internal validation workflows. No article page or public route is introduced in LH-04B2.
+
+INSTALLATION
+1. Extract this ZIP.
+2. Upload/replace the included project files on a new GitHub branch named knowledge-content-loader-lh04b2.
+3. Preserve all other project files.
+4. Wait for the Cloudflare preview build before merging.
