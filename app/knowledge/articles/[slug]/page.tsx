@@ -26,6 +26,18 @@ const levelLabels = {
   advanced: 'Advanced',
 };
 
+const reviewStatusLabels: Record<string, string> = {
+  pending: 'Pending',
+  'in-review': 'In review',
+  passed: 'Passed',
+  'changes-requested': 'Changes requested',
+};
+
+const reviewKindLabels: Record<string, string> = {
+  technical: 'Technical review',
+  educational: 'Educational review',
+};
+
 const statusLabels: Record<string, string> = {
   draft: 'Draft · not yet reviewed',
   'technical-review': 'Under technical review',
@@ -120,8 +132,46 @@ export default function KnowledgeArticlePage({ params }: ArticlePageProps) {
               </section>
             ))}
 
-            {article.references.length ? (
-              <section className="kb-article-section kb-article-references">
+            <section className="kb-article-section kb-quality-section">
+              <div className="kb-section-index">CONTENT QUALITY &amp; TRACEABILITY</div>
+              <h2>Review and revision record</h2>
+              <p className="kb-section-summary">Review states and revision details are recorded explicitly. A draft or pending review is not presented as technical approval.</p>
+              {article.quality?.contributors?.length ? (
+                <div className="kb-quality-subsection">
+                  <h3>Contributors</h3>
+                  <ul>{article.quality.contributors.map((person, index) => (
+                    <li key={`${person.role}-${person.name}-${index}`}><strong>{person.name}</strong> — {person.role.replace(/-/g, ' ')}{person.affiliation ? ` · ${person.affiliation}` : ''}</li>
+                  ))}</ul>
+                </div>
+              ) : null}
+              <div className="kb-quality-review-grid">
+                {(['technical', 'educational'] as const).map((kind) => {
+                  const review = article.quality?.reviews?.find((item) => item.kind === kind);
+                  return (
+                    <div className="kb-quality-card" key={kind}>
+                      <span>{reviewKindLabels[kind]}</span>
+                      <strong>{review ? reviewStatusLabels[review.status] : 'Not recorded'}</strong>
+                      {review?.reviewer ? <small>Reviewer: {review.reviewer}</small> : null}
+                      {review?.reviewedAt ? <small>Reviewed: {review.reviewedAt}</small> : null}
+                      {review?.notes ? <p>{review.notes}</p> : null}
+                    </div>
+                  );
+                })}
+              </div>
+              {article.quality?.publishedAt ? <p className="kb-quality-date">Published: {article.quality.publishedAt}</p> : null}
+              {article.quality?.nextReviewDueAt ? <p className="kb-quality-date">Next review due: {article.quality.nextReviewDueAt}</p> : null}
+              {article.quality?.revisionHistory?.length ? (
+                <div className="kb-quality-subsection">
+                  <h3>Version history</h3>
+                  <ol>{article.quality.revisionHistory.map((revision, index) => (
+                    <li key={`${revision.version}-${revision.date}-${index}`}><strong>v{revision.version}</strong> · {revision.date} — {revision.summary}{revision.author ? ` (${revision.author})` : ''}</li>
+                  ))}</ol>
+                </div>
+              ) : <p className="kb-quality-muted">No revision history has been recorded yet.</p>}
+              {article.reviewedAt ? <p className="kb-quality-date">Last reviewed: {article.reviewedAt}</p> : null}
+            </section>
+
+            <section className="kb-article-section kb-article-references">
                 <div className="kb-section-index">FURTHER READING</div>
                 <h2>References</h2>
                 <ol>{article.references.map((reference) => (
@@ -132,8 +182,8 @@ export default function KnowledgeArticlePage({ params }: ArticlePageProps) {
                     {reference.year ? ` (${reference.year})` : ''}
                   </li>
                 ))}</ol>
+                {!article.references.length ? <p className="kb-quality-muted">No external references have been recorded for this draft yet.</p> : null}
               </section>
-            ) : null}
 
             <section className="kb-article-section kb-relationship-section">
               <div className="kb-section-index">KEEP EXPLORING</div>
