@@ -82,7 +82,8 @@ export function validateTopicRelationships(
   const known = new Set(topics.map((topic) => topic.topicId));
   const issues: string[] = [];
   const seen = new Set<string>();
-  for (const [index, relationship] of relationships.entries()) {
+  for (let index = 0; index < relationships.length; index += 1) {
+    const relationship = relationships[index];
     const key = `${relationship.sourceTopicId}|${relationship.type}|${relationship.targetTopicId}`;
     if (seen.has(key)) issues.push(`relationships[${index}]: duplicate relationship ${key}.`);
     seen.add(key);
