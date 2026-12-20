@@ -13,7 +13,7 @@ export default function LearningHubPage() {
       <header className="nav-wrap">
         <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
         <nav className="nav-links learning-nav">
-          <Link href="/">Home</Link><Link href="#domains">Domains</Link><Link href="#paths">Learning paths</Link><Link href="#approach">How to learn</Link>
+          <Link href="/">Home</Link><Link href="/knowledge">Knowledge Library</Link><Link href="#domains">Domains</Link><Link href="#paths">Learning paths</Link><Link href="#approach">How to learn</Link>
         </nav>
         <Link className="nav-cta" href="/#mentor">Meet KIN <span>↗</span></Link>
       </header>
