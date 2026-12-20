@@ -1,35 +1,46 @@
-# KINEMIX 
+# KINEMIX
 
-A responsive Next.js foundation for Kinemix, a mechatronics learning and community platform.
+KINEMIX is an open mechatronics learning and innovation ecosystem.
 
-## What's included
-- Dark futuristic Kinemix landing page
-- Responsive navigation
-- Searchable mechatronics domain directory
-- KIN AI mentor introduction (integration not yet connected)
-- Learning pathway, lab concept, community sections
+## Stack
+- Next.js 14
+- React 18
+- TypeScript
+- Static export for Cloudflare Pages
 
 ## Run locally
-1. Install Node.js 20 or later: https://nodejs.org/
-2. Install Visual Studio Code: https://code.visualstudio.com/
-3. Extract this project folder.
-4. Open the folder in VS Code.
-5. Open Terminal → New Terminal and run:
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:3000.
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+## Build
+```bash
+npm run build
+```
+The static site is generated in `out/`.
 
-6. Open http://localhost:3000 in your browser.
+## Domain explorer
+The home page domain cards link to static domain pages at `/domains/<slug>`.
+Domain content is maintained in `lib/domains.ts`.
 
-## Before public launch
-This is the first frontend milestone, not the complete platform. The following are not yet implemented: authentication, database, AI mentor API, user-generated content, moderation, simulations, games, file uploads, and production security configuration.
+Current domain pages:
+- Mechanical systems
+- Electronics
+- Embedded systems
+- Robotics
+- Control & automation
+- Programming & AI
+- Sensors & instrumentation
+- Simulation & digital twins
+- Manufacturing & prototyping
 
-Next planned integrations:
-- Supabase: authentication, database, storage, row-level security
-- Gemini API: server-side KIN mentor endpoint; store the API key in environment variables only
-- GitHub: source control
-- Vercel: deployment and custom domain
+## Deployment
+Cloudflare Pages settings:
+- Framework preset: Next.js (Static HTML Export)
+- Build command: `npx next build`
+- Build output directory: `out`
+- Root directory: repository root
 
-Never commit API keys or `.env` files to GitHub.
+The domain pages currently contain topic maps, learning-level outlines and project prompts. Full lessons, authentication, community features, simulations and Gemini-powered KIN mentor are future development milestones.

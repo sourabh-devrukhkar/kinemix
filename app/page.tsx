@@ -3,15 +3,15 @@
 import { useMemo, useState } from 'react';
 
 const domains = [
-  { icon: '⚙', title: 'Mechanical systems', tags: 'CAD · mechanisms · manufacturing', desc: 'Design the structures, motion and mechanisms that make machines move.' },
-  { icon: '⌁', title: 'Electronics', tags: 'Analog · digital · PCB design', desc: 'Understand circuits, signals, power and the hardware behind intelligent devices.' },
-  { icon: '▦', title: 'Embedded systems', tags: 'Arduino · ESP32 · STM32', desc: 'Bring hardware to life with microcontrollers, firmware and connected devices.' },
-  { icon: '◎', title: 'Robotics', tags: 'Kinematics · ROS · motion', desc: 'Explore robot arms, mobile robots, navigation and intelligent machines.' },
-  { icon: '∿', title: 'Control & automation', tags: 'PID · PLC · SCADA', desc: 'Model, control and automate dynamic systems with confidence.' },
-  { icon: '⌘', title: 'Programming & AI', tags: 'C++ · Python · computer vision', desc: 'Build the software and intelligence that connect machines to decisions.' },
-  { icon: '◈', title: 'Sensors & instrumentation', tags: 'Measurement · actuators · signals', desc: 'Give machines the ability to sense, measure and respond to the world.' },
-  { icon: '⬡', title: 'Simulation & digital twins', tags: 'MATLAB · Simulink · Gazebo', desc: 'Test ideas virtually, visualize behaviour and learn before you build.' },
-  { icon: '✣', title: 'Manufacturing & prototyping', tags: '3D printing · CNC · fabrication', desc: 'Turn concepts into physical prototypes and practical engineering solutions.' },
+  { slug: 'mechanical-systems', icon: '⚙', title: 'Mechanical systems', tags: 'CAD · mechanisms · manufacturing', desc: 'Design the structures, motion and mechanisms that make machines move.' },
+  { slug: 'electronics', icon: '⌁', title: 'Electronics', tags: 'Analog · digital · PCB design', desc: 'Understand circuits, signals, power and the hardware behind intelligent devices.' },
+  { slug: 'embedded-systems', icon: '▦', title: 'Embedded systems', tags: 'Arduino · ESP32 · STM32', desc: 'Bring hardware to life with microcontrollers, firmware and connected devices.' },
+  { slug: 'robotics', icon: '◎', title: 'Robotics', tags: 'Kinematics · ROS · motion', desc: 'Explore robot arms, mobile robots, navigation and intelligent machines.' },
+  { slug: 'control-automation', icon: '∿', title: 'Control & automation', tags: 'PID · PLC · SCADA', desc: 'Model, control and automate dynamic systems with confidence.' },
+  { slug: 'programming-ai', icon: '⌘', title: 'Programming & AI', tags: 'C++ · Python · computer vision', desc: 'Build the software and intelligence that connect machines to decisions.' },
+  { slug: 'sensors-instrumentation', icon: '◈', title: 'Sensors & instrumentation', tags: 'Measurement · actuators · signals', desc: 'Give machines the ability to sense, measure and respond to the world.' },
+  { slug: 'simulation-digital-twins', icon: '⬡', title: 'Simulation & digital twins', tags: 'MATLAB · Simulink · Gazebo', desc: 'Test ideas virtually, visualize behaviour and learn before you build.' },
+  { slug: 'manufacturing-prototyping', icon: '✣', title: 'Manufacturing & prototyping', tags: '3D printing · CNC · fabrication', desc: 'Turn concepts into physical prototypes and practical engineering solutions.' },
 ];
 
 const tracks = [
@@ -69,7 +69,7 @@ export default function Home() {
       <section className="domains section-pad" id="domains">
         <div className="section-head"><div><div className="section-kicker">02 — THE KNOWLEDGE MAP</div><h2>Explore the <em>system.</em></h2></div><p>Follow a single interest or connect the dots across the entire engineering stack.</p></div>
         <div className="domain-toolbar"><label className="search-box"><span>⌕</span><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search a domain, tool or topic..." /></label><span className="result-count">{filtered.length.toString().padStart(2, '0')} DOMAINS</span></div>
-        <div className="domain-grid">{filtered.map((d, i) => <article className="domain-card" key={d.title}><div className="domain-card-top"><span className="domain-icon">{d.icon}</span><span className="domain-number">D / {(i + 1).toString().padStart(2, '0')}</span></div><h3>{d.title}</h3><div className="domain-tags">{d.tags}</div><p>{d.desc}</p><a href="#pathways" aria-label={`Explore ${d.title}`}>Explore domain <span>↗</span></a></article>)}</div>
+        <div className="domain-grid">{filtered.map((d, i) => <article className="domain-card" key={d.title}><div className="domain-card-top"><span className="domain-icon">{d.icon}</span><span className="domain-number">D / {(i + 1).toString().padStart(2, '0')}</span></div><h3>{d.title}</h3><div className="domain-tags">{d.tags}</div><p>{d.desc}</p><a href={`/domains/${d.slug}`} aria-label={`Explore ${d.title}`}>Explore domain <span>↗</span></a></article>)}</div>
         {filtered.length === 0 && <div className="empty-state">No matching domains yet. Try another keyword.</div>}
         <div className="domain-foot"><span>MORE CONNECTIONS. MORE POSSIBILITIES.</span><span>THE MAP IS ALWAYS EXPANDING ↗</span></div>
       </section>
