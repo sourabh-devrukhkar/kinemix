@@ -1,7 +1,7 @@
 import { foundationLibraries } from '../../../../lib/knowledge';
-
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 const COLLECTIONS = foundationLibraries.map((item) => ({ ...item, kind: 'foundation' as const }));
 
 export function generateStaticParams() {

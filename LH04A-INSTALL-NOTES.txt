@@ -40,5 +40,6 @@ Recommended branch: knowledge-library-lh04a
 Cloudflare build command: npx next build
 Output directory: out
 
-SECOND BUILD FIX
-The domain and foundation routes are separate typed collections. The domain route now uses isFoundation=false and the foundation route uses isFoundation=true, avoiding an impossible TypeScript literal comparison.
+FINAL CLEAN REPAIR
+Rebuilt both dynamic route files from the original LH-04A package, explicitly removed all duplicate COLLECTIONS declarations, and set the route-specific isFoundation flag.
+This package is the complete project. Replace branch contents with the contents of its kin emix-main folder (folder name is kinemix-main).
