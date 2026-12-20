@@ -1,0 +1,20 @@
+KINEMIX LH-04B8 — Lesson and Knowledge Library Integration
+
+Added:
+- lib/knowledge-articles/learning-links.ts: resolves explicit article-to-lesson connections and topic-to-article-to-lesson paths.
+- Topic detail pages now show lessons linked through the existing article lessonIds metadata.
+- Lesson viewer now shows supporting knowledge articles linked through the existing article lessonIds metadata.
+- Responsive styling for connected lesson/article cards.
+
+Mapping policy:
+- Links are shown only when explicitly recorded in a knowledge article's lessonIds.
+- No lesson IDs, article IDs, or curriculum mappings are invented.
+- The current pilot connection is EL-KB-M01-001 <-> EL-M01-C01-L01.
+- This phase establishes reusable integration; it does not claim full mapping of all 900 domain chapter outlines or all foundation topics.
+
+Preserved:
+- Existing folder structure and both knowledge type systems.
+- Existing article loader, schema, validation, relationships, quality metadata and topic catalogue.
+- Next.js static export and Cloudflare Pages approach.
+
+Upload the complete project to branch: lesson-knowledge-integration-lh04b8

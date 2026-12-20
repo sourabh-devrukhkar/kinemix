@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getKnowledgeTopicById, getKnowledgeTopicIds } from '../../../../lib/knowledge-articles/catalog';
+import { getKnowledgeLessonsForTopic } from '../../../../lib/knowledge-articles/learning-links';
 
 export function generateStaticParams() {
   return getKnowledgeTopicIds().map((topicId) => ({ topicId }));
@@ -26,7 +27,7 @@ export default function KnowledgeTopicPage({ params }: { params: { topicId: stri
   const topic = getKnowledgeTopicById(params.topicId);
   if (!topic) notFound();
 
-  const collectionHref = topic.collectionKind === 'domain'
+  const lessonLinks = getKnowledgeLessonsForTopic(topic.id);\n  const collectionHref = topic.collectionKind === 'domain'
     ? `/knowledge/domains/${topic.collectionSlug}`
     : `/knowledge/foundations/${topic.collectionSlug}`;
 
@@ -67,6 +68,26 @@ export default function KnowledgeTopicPage({ params }: { params: { topicId: stri
           <div className="knowledge-topic-empty">
             <strong>Article not mapped yet</strong>
             <p>This topic is listed in the collection map, but no knowledge article has been connected to it yet. Content mapping and article development are part of the ongoing library expansion.</p>
+          </div>
+        )}
+        {lessonLinks.length > 0 ? (
+          <section className="knowledge-topic-lessons" aria-labelledby="topic-lessons-heading">
+            <div className="section-kicker">CONNECTED LEARNING</div>
+            <h2 id="topic-lessons-heading">Lessons for this topic</h2>
+            <div className="knowledge-topic-lesson-grid">
+              {lessonLinks.map((item) => (
+                <Link className="knowledge-topic-lesson-card" href={item.href} key={`${item.article.id}-${item.lessonId}`}>
+                  <span>{item.article.title}</span>
+                  <strong>{item.lessonId}</strong>
+                  <b>Open lesson ↗</b>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <div className="knowledge-topic-empty knowledge-topic-lesson-empty">
+            <strong>No lesson is linked yet</strong>
+            <p>Lessons will appear here when a verified article-to-lesson connection is recorded.</p>
           </div>
         )}
         <div className="knowledge-topic-next-links">

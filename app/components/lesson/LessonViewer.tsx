@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { electronicsPilotLesson as lesson } from '../../../content/electronics/EL-M01-C01-L01';
+import { getKnowledgeArticlesForLesson } from '../../../lib/knowledge-articles/learning-links';
 
 export default function LessonViewer() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);\n  const knowledgeArticles = getKnowledgeArticlesForLesson(lesson.id);
   const score = lesson.questions.reduce((total, item, index) => total + (answers[index] === item.answer ? 1 : 0), 0);
 
   return (
@@ -58,6 +59,23 @@ export default function LessonViewer() {
               {submitted && <div className="lesson-score" role="status">Your score: {score} / {lesson.questions.length}. {score === lesson.questions.length ? 'Excellent work — all correct.' : 'Review the explanations and try again.'}</div>}
             </section>
             <section className="lesson-block lesson-challenge"><div className="lesson-block-kicker">10 / MINI CHALLENGE</div><h2>Design a 5 V LED circuit</h2><p>Plan a series circuit for a 5 V supply and a target LED current of 10 mA. Use the LED forward-voltage value from a real component datasheet. Calculate the resistor value and its expected power dissipation, then select suitable standard-rated components.</p><p className="lesson-note">This is a calculation and design exercise. Verify component ratings and safety before building.</p></section>
+            {knowledgeArticles.length > 0 && (
+              <section className="lesson-block lesson-knowledge-links" aria-labelledby="lesson-knowledge-heading">
+                <div className="lesson-block-kicker">CONNECTED KNOWLEDGE</div>
+                <h2 id="lesson-knowledge-heading">Explore the supporting knowledge article</h2>
+                <p>Review the related reference material, concepts and recorded learning connections.</p>
+                <div className="lesson-knowledge-link-list">
+                  {knowledgeArticles.map((article) => (
+                    <Link className="lesson-knowledge-link-card" href={`/knowledge/articles/${article.slug}`} key={article.id}>
+                      <span>{article.id} · {article.status.toUpperCase()}</span>
+                      <strong>{article.title}</strong>
+                      <small>{article.summary}</small>
+                      <b>Open knowledge article ↗</b>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
             <div className="lesson-next"><div><small>NEXT IN ELECTRONICS</small><b>Series and parallel circuits</b><span>Coming in a later lesson release</span></div><Link href="/domains/electronics">Explore domain ↗</Link></div>
           </article>
         </div>
