@@ -7,7 +7,8 @@ import { getKnowledgeArticlesForLesson } from '../../../lib/knowledge-articles/l
 
 export default function LessonViewer() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [submitted, setSubmitted] = useState(false);\n  const knowledgeArticles = getKnowledgeArticlesForLesson(lesson.id);
+  const [submitted, setSubmitted] = useState(false);
+  const knowledgeArticles = getKnowledgeArticlesForLesson(lesson.id);
   const score = lesson.questions.reduce((total, item, index) => total + (answers[index] === item.answer ? 1 : 0), 0);
 
   return (

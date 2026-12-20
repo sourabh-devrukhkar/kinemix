@@ -27,7 +27,8 @@ export default function KnowledgeTopicPage({ params }: { params: { topicId: stri
   const topic = getKnowledgeTopicById(params.topicId);
   if (!topic) notFound();
 
-  const lessonLinks = getKnowledgeLessonsForTopic(topic.id);\n  const collectionHref = topic.collectionKind === 'domain'
+  const lessonLinks = getKnowledgeLessonsForTopic(topic.id);
+  const collectionHref = topic.collectionKind === 'domain'
     ? `/knowledge/domains/${topic.collectionSlug}`
     : `/knowledge/foundations/${topic.collectionSlug}`;
 
