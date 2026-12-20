@@ -1,10 +1,9 @@
 import { knowledgeDomains } from '../../../../lib/knowledge';
-
 const COLLECTIONS = knowledgeDomains.map((item) => ({ ...item, kind: 'domain' as const }));
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-const COLLECTIONS = knowledgeDomains.map((item) => ({ ...item, kind: 'domain' as const }));
+
 
 export function generateStaticParams() {
   return COLLECTIONS.map((item) => ({ slug: item.slug }));
