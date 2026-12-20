@@ -55,6 +55,15 @@ const article: KnowledgeArticle = {
   status: 'draft',
   createdAt: '2026-12-20',
   updatedAt: '2026-12-20',
+  quality: {
+    reviews: [
+      { id: 'EL-KB-M01-001-TECH', kind: 'technical', status: 'pending' },
+      { id: 'EL-KB-M01-001-EDU', kind: 'educational', status: 'pending' },
+    ],
+    revisionHistory: [
+      { version: '1.0.0', date: '2026-12-20', summary: 'Initial pilot article record.' },
+    ],
+  },
 };
 
 export default article;

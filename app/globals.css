@@ -291,3 +291,16 @@
 .kb-relationship-empty p { color: #aabdc7; margin: .5rem 0 0; line-height: 1.65; }
 .kb-related-pending { display: block; opacity: .82; }
 .kb-related-pending b { color: #a9b9c1; }
+
+/* LH-04B6: article quality, review and revision metadata */
+.kb-quality-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.kb-quality-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.kb-quality-card>span,.kb-quality-date{color:var(--muted);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.kb-quality-card>strong{color:var(--mint2);font:600 15px var(--display)}
+.kb-quality-card small,.kb-quality-card p,.kb-quality-muted{color:var(--muted);font-size:13px;line-height:1.7}
+.kb-quality-subsection{margin:20px 0}
+.kb-quality-subsection h3{font:600 17px var(--display)}
+.kb-quality-subsection li{margin:8px 0;color:var(--muted);line-height:1.7}
+.kb-quality-subsection li strong{color:var(--text)}
+.kb-quality-date{margin-top:14px}
+@media(max-width:640px){.kb-quality-review-grid{grid-template-columns:1fr}}

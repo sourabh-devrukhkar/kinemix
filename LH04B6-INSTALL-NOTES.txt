@@ -1,0 +1,31 @@
+KINEMIX LH-04B6 — References, Review & Technical Quality Metadata
+===============================================================
+
+This package is based on the uploaded production main project and preserves its
+existing Next.js static-export / Cloudflare Pages architecture and folder layout.
+
+Changes:
+- Extended lib/knowledge-articles/types.ts with contributor, review, revision,
+  and article quality metadata types.
+- Added review and contributor constants to lib/knowledge-articles/schema.ts.
+- Extended lib/knowledge-articles/validation.ts to validate reference records and
+  optional quality metadata.
+- Added explicit pending technical and educational review records and an initial
+  revision entry to the Electronics pilot article. No reviewer or author identity
+  has been invented.
+- Updated the article viewer to show technical/educational review states,
+  contributors when recorded, revision history, publication/review dates when
+  recorded, and an explicit empty state when references are not yet supplied.
+- Added responsive styling in app/globals.css.
+
+Compatibility:
+- Existing article records remain compatible because quality metadata is optional.
+- Existing article status values and schemaVersion remain unchanged.
+- The pilot article remains Draft. Pending review records do not imply approval.
+- Empty references are disclosed as not yet recorded; no sources are fabricated.
+- No database, CMS, authentication, or editing workflow is introduced in this phase.
+  This is a static metadata display and validation foundation.
+
+Install:
+Upload the complete project contents to the existing LH-04B6 GitHub feature branch,
+preserving folder structure. Test Cloudflare preview before merging.
