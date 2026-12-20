@@ -1,0 +1,69 @@
+import Link from 'next/link';
+import { domains } from '../../lib/domains';
+
+const paths = [
+  { number: '01', level: 'FOUNDATION', title: 'Build your engineering foundations', description: 'Start with mechanics, circuits, programming and the mathematics that connects them.', tags: 'Beginner · Guided route' },
+  { number: '02', level: 'INTEGRATION', title: 'Connect the disciplines', description: 'Bring sensors, actuators, embedded systems and control together in working systems.', tags: 'Intermediate · Systems thinking' },
+  { number: '03', level: 'MAKING', title: 'Learn by building', description: 'Turn concepts into prototypes through practical briefs, experiments and design iterations.', tags: 'All levels · Project-led' },
+];
+
+export default function LearningHubPage() {
+  return (
+    <main className="learning-page">
+      <header className="nav-wrap">
+        <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
+        <nav className="nav-links learning-nav">
+          <Link href="/">Home</Link><Link href="#domains">Domains</Link><Link href="#paths">Learning paths</Link><Link href="#approach">How to learn</Link>
+        </nav>
+        <Link className="nav-cta" href="/#mentor">Meet KIN <span>↗</span></Link>
+      </header>
+
+      <section className="learning-hero">
+        <div className="learning-hero-grid" />
+        <div className="learning-hero-copy">
+          <div className="section-kicker"><span className="learning-pulse" /> KINEMIX / LEARNING HUB</div>
+          <h1>Learn deeply.<br/><em>Build boldly.</em></h1>
+          <p>A connected engineering academy for curious minds — from first principles to advanced systems, research and real-world projects.</p>
+          <div className="learning-actions"><Link className="btn primary" href="#domains">Explore domains <span>↘</span></Link><Link className="btn outline" href="#paths">Find a learning path <span>↗</span></Link></div>
+          <div className="learning-proof"><span>01 / UNDERSTAND</span><span>02 / EXPERIMENT</span><span>03 / CREATE</span></div>
+        </div>
+        <div className="learning-orbit-art" aria-label="Abstract engineering learning illustration">
+          <div className="learning-orbit orbit-a"/><div className="learning-orbit orbit-b"/><div className="learning-orbit orbit-c"/>
+          <div className="learning-core"><b>KM</b><span>LEARN / BUILD / REPEAT</span></div>
+          <span className="learning-coordinate coord-a">SYSTEMS<br/>THINKING / 001</span><span className="learning-coordinate coord-b">MECHANICS × INTELLIGENCE</span>
+        </div>
+      </section>
+
+      <section className="learning-intro section-pad" id="approach">
+        <div className="section-kicker">01 — A CONNECTED WAY TO LEARN</div>
+        <div className="learning-intro-grid"><h2>Go beyond<br/><em>the syllabus.</em></h2><p>Build understanding step by step, connect ideas across engineering disciplines, and put knowledge to work. KINEMIX combines structured study with practical exploration.</p></div>
+        <div className="learning-pillars">
+          <article><span>01</span><b>Understand the why</b><p>Clear explanations, first principles and worked examples.</p></article>
+          <article><span>02</span><b>Explore the how</b><p>Diagrams, demonstrations, tools and interactive practice.</p></article>
+          <article><span>03</span><b>Make it real</b><p>Engineering challenges and projects that connect concepts.</p></article>
+        </div>
+      </section>
+
+      <section className="learning-domains section-pad" id="domains">
+        <div className="section-head"><div><div className="section-kicker">02 — THE KNOWLEDGE MAP</div><h2>Choose your<br/><em>starting point.</em></h2></div><p>Nine connected disciplines form the learning landscape. Explore one deeply or move between them as your interests grow.</p></div>
+        <div className="learning-domain-grid">
+          {domains.map((domain, index) => <Link className="learning-domain-card" href={`/domains/${domain.slug}`} key={domain.slug}>
+            <div className="learning-domain-top"><span>{domain.icon}</span><small>DOMAIN / {String(index + 1).padStart(2, '0')}</small></div>
+            <h3>{domain.title}</h3><div className="learning-domain-tags">{domain.tags}</div><p>{domain.desc}</p><b>Explore domain <span>↗</span></b>
+          </Link>)}
+        </div>
+      </section>
+
+      <section className="learning-paths section-pad" id="paths">
+        <div className="section-head"><div><div className="section-kicker">03 — FIND YOUR MOMENTUM</div><h2>Three ways to<br/><em>move forward.</em></h2></div><p>Use these broad routes to orient your learning. Detailed curricula and lesson sequences will be added in subsequent releases.</p></div>
+        <div className="learning-path-grid">{paths.map((path) => <article key={path.number}><span className="learning-path-number">{path.number}</span><small>{path.level}</small><h3>{path.title}</h3><p>{path.description}</p><div>{path.tags}</div></article>)}</div>
+      </section>
+
+      <section className="learning-kin section-pad">
+        <div className="learning-kin-symbol"><span>K</span><i>✳</i></div>
+        <div><div className="section-kicker">04 — YOUR ENGINEERING COMPANION</div><h2>Meet <em>KIN.</em></h2><p>Your future AI learning companion is being developed to help unpack complex ideas, guide project thinking and support your engineering journey.</p><Link className="btn outline" href="/#mentor">Discover KIN <span>↗</span></Link></div>
+      </section>
+      <footer className="footer"><div className="footer-main"><Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link><p>Where mechanics meets intelligence.<br/>An open space for the curious and the builders.</p><Link className="footer-mail" href="/">Back to KINEMIX ↗</Link></div><div className="footer-bottom"><span>© 2026 KINEMIX · LEARNING HUB</span><span>LEARN DEEPLY. BUILD BOLDLY.</span><Link href="/">BACK TO HOME ↑</Link></div></footer>
+    </main>
+  );
+}
