@@ -193,3 +193,41 @@
 @media(max-width:900px){.knowledge-page .knowledge-hero{grid-template-columns:1fr;padding-top:75px}.knowledge-hero-art{height:330px}.knowledge-card-grid,.knowledge-foundation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.knowledge-connect{grid-template-columns:1fr;gap:30px}}
 @media(max-width:600px){.knowledge-page .knowledge-hero{padding:65px 6% 50px;min-height:auto}.knowledge-hero-copy h1{font-size:48px}.knowledge-hero-art{height:285px;transform:scale(.82);margin:-15px -25px}.knowledge-hero-meta{gap:12px;margin-top:35px;font-size:8px}.knowledge-intro-grid{grid-template-columns:1fr;gap:12px}.knowledge-stat-row{grid-template-columns:repeat(2,1fr)}.knowledge-stat-row>div:nth-child(2){border-right:0}.knowledge-stat-row>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.knowledge-card-grid,.knowledge-foundation-grid,.knowledge-level-grid,.knowledge-topic-grid{grid-template-columns:1fr}.knowledge-card,.knowledge-foundation-card{min-height:215px}.knowledge-connect{padding-top:55px;padding-bottom:55px}.knowledge-nav{gap:12px}.knowledge-detail-hero{padding-top:55px;padding-bottom:55px}}
 
+
+
+/* LH-04B3 — reusable Knowledge Library content blocks */
+.kb-content-blocks{display:flex;flex-direction:column;gap:22px;margin:26px 0}
+.kb-block{min-width:0;padding:22px 24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(16,30,36,.72),rgba(9,17,21,.55));border-radius:4px}
+.kb-block-heading,.kb-inline-heading h3,.kb-callout h3,.kb-safety h3{font:600 17px/1.4 var(--display);color:var(--text);margin:0 0 13px}
+.kb-text,.kb-inline-heading p,.kb-callout p,.kb-safety p,.kb-worked-problem{font-size:14px;line-height:1.9;color:#b4c4c1;margin:0}
+.kb-inline-heading{padding:8px 0 4px}
+.kb-inline-heading h3{color:var(--mint);font-size:20px}
+.kb-list{margin:0;padding-left:22px;color:#b4c4c1;font-size:13px;line-height:1.9}
+.kb-list li+li{margin-top:6px}
+.kb-equation{padding:22px 16px;text-align:center;overflow-wrap:anywhere;background:#081216;border:1px solid rgba(131,229,207,.22);color:var(--mint);font:500 clamp(20px,3vw,30px) var(--mono);letter-spacing:.025em}
+.kb-caption{margin:12px 0 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+.kb-table-wrap{width:100%;overflow-x:auto}
+.kb-table{width:100%;border-collapse:collapse;min-width:420px;font-size:12px;text-align:left}
+.kb-table caption{padding:0 0 12px;color:var(--muted);text-align:left}
+.kb-table th{background:rgba(131,229,207,.08);color:var(--mint);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.kb-table th,.kb-table td{padding:12px 14px;border:1px solid var(--line)}
+.kb-table td{color:#b4c4c1;line-height:1.6}
+.kb-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.kb-code{margin:0;padding:18px;overflow-x:auto;background:#060c0f;border:1px solid var(--line);color:#b4f4e6;font:12px/1.8 var(--mono);white-space:pre}
+.kb-code code{font:inherit}
+.kb-callout,.kb-safety{padding:19px 21px;border-left:3px solid var(--mint);background:rgba(131,229,207,.07)}
+.kb-callout h3,.kb-safety h3{font-size:15px;margin-bottom:7px}
+.kb-callout-tip{border-left-color:#83e5cf;background:rgba(131,229,207,.07)}
+.kb-callout-info{border-left-color:#78b9e8;background:rgba(120,185,232,.07)}
+.kb-callout-warning,.kb-safety-warning{border-left-color:var(--orange);background:rgba(255,177,106,.08)}
+.kb-callout-success{border-left-color:#8ed49a;background:rgba(142,212,154,.07)}
+.kb-figure{margin:0;text-align:center}
+.kb-figure img{display:block;max-width:100%;height:auto;max-height:560px;margin:0 auto;object-fit:contain;border:1px solid var(--line);border-radius:3px}
+.kb-figure figcaption{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.7}
+.kb-empty-media,.kb-unsupported{margin:0;padding:14px;color:var(--muted);font-size:12px;border:1px dashed var(--line)}
+.kb-steps{list-style:none;padding:0;margin:17px 0 0;display:flex;flex-direction:column;gap:12px}
+.kb-steps li{display:flex;gap:13px;align-items:flex-start;color:#b4c4c1;font-size:13px;line-height:1.8}
+.kb-step-number{flex:0 0 30px;color:var(--mint);font:10px var(--mono);padding-top:4px}
+.kb-safety{border-left-color:var(--orange)}
+.kb-safety-label{display:block;margin-bottom:9px;color:var(--orange);font:10px var(--mono);letter-spacing:.13em}
+@media(max-width:640px){.kb-block{padding:17px}.kb-table{min-width:360px}.kb-equation{font-size:20px}.kb-code{font-size:11px}}
