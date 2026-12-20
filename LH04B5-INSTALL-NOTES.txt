@@ -1,0 +1,36 @@
+KINEMIX LH-04B5 — ARTICLE RELATIONSHIP ENGINE
+==============================================
+
+Added:
+- lib/knowledge-articles/relationships.ts
+  - Shared relationship group definitions for prerequisite, related,
+    foundation, application and advanced-extension connections.
+  - Helpers to group article relationships and find incoming links.
+  - Topic-reference and topic-relationship types that support both domain
+    and foundation libraries, including topics that do not yet have articles.
+  - Validation for unknown topic IDs, duplicate links and self-links.
+- Exported the relationship helpers from lib/knowledge-articles/index.ts.
+- Updated the article viewer to show relationship groups and transparent
+  pending states for mapped links whose article pages are not available.
+- Added responsive-compatible relationship styling to app/globals.css.
+
+Important content-integrity note:
+The uploaded production project contains the article pilot and collection
+pages, but does not contain a complete machine-readable catalogue of every
+chapter/topic across all nine domains and six foundation libraries. This
+phase therefore establishes the reusable engine without inventing topic
+records or claiming that all 900 domain chapter outlines (and foundation
+topics) have already been populated or verified. The topic relationship
+types and validation are ready for the retrospective catalogue population
+work in the subsequent integration/content phases.
+
+Preserved:
+- Both existing knowledge type/schema systems.
+- Existing loader, validation, article data and article route structure.
+- Existing Next.js static export and Cloudflare Pages setup.
+- All original project files and folders.
+
+Next:
+Upload the complete project to branch knowledge-article-relationships-lh04b5,
+wait for Cloudflare preview, test the article viewer, then merge only after
+preview verification.

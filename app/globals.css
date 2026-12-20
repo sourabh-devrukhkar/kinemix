@@ -280,3 +280,14 @@
 .kb-article-footer-actions{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:850px){.kb-article-layout{grid-template-columns:1fr;gap:28px}.kb-article-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.kb-sidebar-card:first-child{grid-column:1/-1}.kb-sidebar-card nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.kb-article{width:88%;padding-bottom:40px}.kb-article-topline{align-items:flex-start;flex-direction:column;gap:0}.kb-article-hero{padding:28px 0}.kb-article-meta{gap:6px}.kb-article-meta span{font-size:8px}.kb-article-sidebar{grid-template-columns:1fr}.kb-sidebar-card:first-child{grid-column:auto}.kb-sidebar-card nav{grid-template-columns:1fr}.kb-related-grid{grid-template-columns:1fr}.kb-article-footer{padding:18px}}
+
+
+/* LH-04B5 — Knowledge relationship groups */
+.kb-relationship-section { border-top: 1px solid rgba(148, 180, 195, .16); }
+.kb-relationship-group { margin-top: 1.5rem; }
+.kb-relationship-group h3 { color: #b9e9dc; font-size: 1rem; margin: 0 0 .8rem; }
+.kb-relationship-empty { margin-top: 1rem; padding: 1.2rem; border: 1px solid rgba(148, 180, 195, .2); border-radius: 14px; background: rgba(16, 35, 48, .55); }
+.kb-relationship-empty strong { color: #b9e9dc; }
+.kb-relationship-empty p { color: #aabdc7; margin: .5rem 0 0; line-height: 1.65; }
+.kb-related-pending { display: block; opacity: .82; }
+.kb-related-pending b { color: #a9b9c1; }
