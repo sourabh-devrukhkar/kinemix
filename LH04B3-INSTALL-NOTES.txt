@@ -1,0 +1,34 @@
+KINEMIX LH-04B3 — Reusable Content Blocks
+===========================================
+
+What this milestone adds
+- app/components/knowledge/ContentBlocks.tsx
+  Reusable React components for all content block variants in the active
+  LH-04B2 KnowledgeTextBlock type, plus ContentBlockRenderer and ContentBlockList.
+- app/components/knowledge/index.ts
+  Barrel exports for convenient imports.
+- app/globals.css
+  Responsive styling for the content blocks, aligned with the existing
+  KINEMIX dark navy / mint visual system.
+
+Supported block variants
+text, heading, list, equation, table, code, callout, image, diagram,
+worked-example, safety-warning.
+
+Example usage in a future article viewer
+  import { ContentBlockList } from '@/app/components/knowledge';
+  <ContentBlockList blocks={section.blocks} />
+
+Implementation boundaries
+- Existing project files and both existing Knowledge Article folders are preserved.
+- The components use the active LH-04B2 types from
+  lib/knowledge-articles/types.ts.
+- No article route, viewer, content schema, loader, or article data is changed.
+- Images use ordinary img elements so this remains compatible with the current
+  Next.js static export configuration without remote image configuration.
+
+Next steps
+1. Upload the ZIP contents to a new branch:
+   knowledge-content-blocks-lh04b3
+2. Wait for the Cloudflare Pages preview build.
+3. Do not merge until the preview build succeeds.
