@@ -1,0 +1,24 @@
+KINEMIX LH-04B9 — SYSTEM TESTING AND RELEASE AUDIT
+
+What this phase adds
+- A Knowledge Library release-audit page at /knowledge/quality.
+- Automated checks for the expected 9 domain collections, 6 foundation collections, 90 current topic entries, article schema validity, unique topic/article IDs and unique article slugs.
+- Checks for article relationship targets and lesson route IDs.
+- Honest reporting of current mapped/unmapped topics and article/lesson counts.
+- A discoverable link to the audit page from the Knowledge Library homepage.
+
+Important scope boundary
+The current catalogue has 90 topic entries (six per each of 15 collections). This is not the complete 900 domain chapter outlines or the complete foundation topic catalogues. The audit page explicitly reports this limitation. It does not mark curriculum content complete or approve draft articles.
+
+New files
+- app/knowledge/quality/page.tsx
+- lib/knowledge-articles/release-audit.ts
+
+Modified files
+- app/knowledge/page.tsx
+- app/globals.css
+
+Route
+- /knowledge/quality
+
+Keep the existing Next.js static export and Cloudflare Pages settings unchanged.

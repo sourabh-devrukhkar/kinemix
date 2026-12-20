@@ -455,3 +455,24 @@
 @media (max-width: 640px) {
   .knowledge-topic-lesson-grid, .lesson-knowledge-link-list { grid-template-columns: 1fr; }
 }
+
+
+/* LH-04B9 / Knowledge Library release audit */
+.knowledge-audit-hero{padding-top:clamp(5rem,10vw,9rem);padding-bottom:3rem}
+.knowledge-audit-hero h1{font-size:clamp(3rem,7vw,6.5rem);line-height:.98;letter-spacing:-.055em;margin:1.2rem 0}
+.knowledge-audit-hero h1 em,.knowledge-audit-detail h2 em{color:var(--mint,#75f0cf);font-style:normal}
+.knowledge-audit-hero>p{max-width:760px;color:var(--muted,#aab7c8);line-height:1.75}
+.knowledge-audit-status{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem;padding:1.1rem 1.3rem;border:1px solid rgba(117,240,207,.3);border-radius:14px;background:rgba(117,240,207,.06);color:var(--mint,#75f0cf)}
+.knowledge-audit-status.is-review{border-color:rgba(255,190,100,.35);color:#ffca80;background:rgba(255,190,100,.06)}
+.knowledge-audit-status span{color:var(--muted,#aab7c8)}
+.knowledge-audit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.knowledge-audit-grid article{min-height:130px;padding:1.4rem;border:1px solid rgba(160,190,210,.16);border-radius:16px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;justify-content:space-between}
+.knowledge-audit-grid article strong{font-size:2.5rem;letter-spacing:-.04em;color:var(--mint,#75f0cf)}
+.knowledge-audit-grid article span{font-size:.68rem;letter-spacing:.12em;color:var(--muted,#aab7c8)}
+.knowledge-audit-detail h2{font-size:clamp(2rem,4vw,3.5rem);max-width:850px;line-height:1.08}
+.knowledge-audit-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}
+.knowledge-audit-two>div{padding:1.5rem;border:1px solid rgba(160,190,210,.16);border-radius:16px}
+.knowledge-audit-two h3{margin-top:0}
+.knowledge-audit-two p{color:var(--muted,#aab7c8);line-height:1.7}
+.knowledge-audit-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+@media(max-width:760px){.knowledge-audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.knowledge-audit-two{grid-template-columns:1fr}.knowledge-audit-grid article{min-height:110px;padding:1rem}.knowledge-audit-grid article strong{font-size:2rem}}
