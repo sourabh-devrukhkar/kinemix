@@ -24,7 +24,7 @@ export default function LearningHubPage() {
           <div className="section-kicker"><span className="learning-pulse" /> KINEMIX / LEARNING HUB</div>
           <h1>Learn deeply.<br/><em>Build boldly.</em></h1>
           <p>A connected engineering academy for curious minds — from first principles to advanced systems, research and real-world projects.</p>
-          <div className="learning-actions"><Link className="btn primary" href="#domains">Explore domains <span>↘</span></Link><Link className="btn outline" href="#paths">Find a learning path <span>↗</span></Link></div>
+          <div className="learning-actions"><Link className="btn primary" href="#domains">Explore domains <span>↘</span></Link><Link className="btn outline" href="/lessons/EL-M01-C01-L01">Try the pilot lesson <span>↗</span></Link></div>
           <div className="learning-proof"><span>01 / UNDERSTAND</span><span>02 / EXPERIMENT</span><span>03 / CREATE</span></div>
         </div>
         <div className="learning-orbit-art" aria-label="Abstract engineering learning illustration">
