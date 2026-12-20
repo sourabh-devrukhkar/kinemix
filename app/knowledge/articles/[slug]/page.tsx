@@ -1,0 +1,173 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ContentBlockList } from '../../../components/knowledge';
+import { getKnowledgeArticleBySlug, getKnowledgeArticleById, getKnowledgeArticleSlugs } from '../../../../lib/knowledge-articles/loader';
+
+type ArticlePageProps = { params: { slug: string } };
+
+export function generateStaticParams() {
+  // Include draft records in the static preview, with their status clearly disclosed.
+  return getKnowledgeArticleSlugs({ includeUnpublished: true }).map((slug) => ({ slug }));
+}
+
+export function generateMetadata({ params }: ArticlePageProps) {
+  const article = getKnowledgeArticleBySlug(params.slug, { includeUnpublished: true });
+  if (!article) return { title: 'Article not found | KINEMIX' };
+  return {
+    title: `${article.title} | KINEMIX Knowledge`,
+    description: article.summary,
+  };
+}
+
+const levelLabels = {
+  beginner: 'Beginner',
+  intermediate: 'Intermediate',
+  advanced: 'Advanced',
+};
+
+const statusLabels: Record<string, string> = {
+  draft: 'Draft · not yet reviewed',
+  'technical-review': 'Under technical review',
+  'educational-review': 'Under educational review',
+  approved: 'Approved · awaiting publication',
+  published: 'Published',
+  revision: 'Under revision',
+};
+
+export default function KnowledgeArticlePage({ params }: ArticlePageProps) {
+  const article = getKnowledgeArticleBySlug(params.slug, { includeUnpublished: true });
+  if (!article) notFound();
+
+  const relatedArticles = article.relationships
+    .map((relationship) => ({
+      relationship,
+      article: getKnowledgeArticleById(relationship.articleId, { includeUnpublished: true }),
+    }))
+    .filter((item) => Boolean(item.article));
+
+  return (
+    <main className="knowledge-page kb-article-page">
+      <header className="nav-wrap">
+        <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
+        <nav className="nav-links knowledge-nav">
+          <Link href="/">Home</Link>
+          <Link href="/learning">Learning Hub</Link>
+          <Link href="/knowledge">Knowledge Library</Link>
+        </nav>
+        <Link className="nav-cta" href="/knowledge">All knowledge <span>↗</span></Link>
+      </header>
+
+      <article className="kb-article">
+        <div className="kb-article-topline">
+          <Link className="knowledge-back" href="/knowledge">← BACK TO KNOWLEDGE LIBRARY</Link>
+          <span className={`kb-status kb-status-${article.status}`}>{statusLabels[article.status] || article.status}</span>
+        </div>
+
+        <header className="kb-article-hero">
+          <div className="section-kicker">KINEMIX / KNOWLEDGE ARTICLE / {article.id}</div>
+          <div className="kb-article-meta">
+            <span>{levelLabels[article.level]}</span>
+            {article.estimatedMinutes ? <span>{article.estimatedMinutes} MIN READ</span> : null}
+            <span>VERSION {article.version}</span>
+          </div>
+          <h1>{article.title}</h1>
+          {article.subtitle ? <p className="kb-article-subtitle">{article.subtitle}</p> : null}
+          <p className="kb-article-summary">{article.summary}</p>
+          {article.tags.length ? <div className="kb-article-tags">{article.tags.map((tag) => <span key={tag}>{tag}</span>)}</div> : null}
+        </header>
+
+        {article.status !== 'published' ? (
+          <aside className="kb-draft-notice" role="note">
+            <strong>CONTENT STATUS: {statusLabels[article.status] || article.status}</strong>
+            <p>This article is available as a learning-system preview. It has not been approved for formal publication. Content may change during technical and educational review.</p>
+          </aside>
+        ) : null}
+
+        <div className="kb-article-layout">
+          <aside className="kb-article-sidebar">
+            <div className="kb-sidebar-card">
+              <span className="kb-sidebar-label">IN THIS ARTICLE</span>
+              <nav aria-label="Article sections">
+                {article.sections.map((section, index) => (
+                  <a href={`#${section.id}`} key={section.id}><span>{String(index + 1).padStart(2, '0')}</span>{section.title}</a>
+                ))}
+              </nav>
+            </div>
+            {article.learningOutcomes.length ? (
+              <div className="kb-sidebar-card">
+                <span className="kb-sidebar-label">LEARNING OUTCOMES</span>
+                <ul>{article.learningOutcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
+              </div>
+            ) : null}
+            {article.prerequisites.length ? (
+              <div className="kb-sidebar-card">
+                <span className="kb-sidebar-label">PREREQUISITES</span>
+                <ul>{article.prerequisites.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            ) : null}
+          </aside>
+
+          <div className="kb-article-content">
+            {article.sections.map((section, index) => (
+              <section className="kb-article-section" id={section.id} key={section.id}>
+                <div className="kb-section-index">SECTION {String(index + 1).padStart(2, '0')}</div>
+                <h2>{section.title}</h2>
+                {section.summary ? <p className="kb-section-summary">{section.summary}</p> : null}
+                <ContentBlockList blocks={section.blocks} />
+              </section>
+            ))}
+
+            {article.references.length ? (
+              <section className="kb-article-section kb-article-references">
+                <div className="kb-section-index">FURTHER READING</div>
+                <h2>References</h2>
+                <ol>{article.references.map((reference) => (
+                  <li key={reference.id}>
+                    {reference.url ? <a href={reference.url} target="_blank" rel="noreferrer">{reference.title}</a> : reference.title}
+                    {reference.author ? ` — ${reference.author}` : ''}
+                    {reference.publisher ? `, ${reference.publisher}` : ''}
+                    {reference.year ? ` (${reference.year})` : ''}
+                  </li>
+                ))}</ol>
+              </section>
+            ) : null}
+
+            {relatedArticles.length ? (
+              <section className="kb-article-section">
+                <div className="kb-section-index">KEEP EXPLORING</div>
+                <h2>Connected knowledge</h2>
+                <div className="kb-related-grid">
+                  {relatedArticles.map(({ relationship, article: related }) => related ? (
+                    <Link className="kb-related-card" href={`/knowledge/articles/${related.slug}`} key={`${relationship.type}-${related.id}`}>
+                      <span>{relationship.label || relationship.type.replace('-', ' ')}</span>
+                      <strong>{related.title}</strong>
+                      <small>{relationship.description || related.summary}</small>
+                      <b>Open article ↗</b>
+                    </Link>
+                  ) : null)}
+                </div>
+              </section>
+            ) : null}
+
+            <section className="kb-article-footer">
+              <div>
+                <span className="kb-section-index">CONTINUE LEARNING</span>
+                <h2>Take the next step.</h2>
+                <p>Explore the Electronics collection or continue with the related pilot lesson.</p>
+              </div>
+              <div className="kb-article-footer-actions">
+                <Link className="btn outline" href="/knowledge/domains/electronics">Electronics collection ↗</Link>
+                {article.lessonIds.map((lessonId) => <Link className="btn primary" href={`/lessons/${lessonId}`} key={lessonId}>Open related lesson ↗</Link>)}
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <footer className="footer">
+        <div className="footer-main"><Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link><p>Where mechanics meets intelligence.<br/>An open space for the curious and the builders.</p><Link className="footer-mail" href="/knowledge">Knowledge Library ↗</Link></div>
+        <div className="footer-bottom"><span>© 2026 KINEMIX · KNOWLEDGE LIBRARY</span><span>EXPLORE. UNDERSTAND. CONNECT.</span><Link href="/knowledge">BACK TO LIBRARY ↑</Link></div>
+      </footer>
+    </main>
+  );
+}
