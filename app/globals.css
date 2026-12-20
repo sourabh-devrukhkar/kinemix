@@ -440,3 +440,18 @@
   .knowledge-coverage-stats { grid-template-columns: 1fr; }
   .knowledge-coverage-stats small { grid-column: auto; }
 }
+
+/* LH-04B8: connected lesson and knowledge navigation */
+.knowledge-topic-lessons { margin: 2.5rem 0 1.5rem; }
+.knowledge-topic-lesson-grid, .lesson-knowledge-link-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.knowledge-topic-lesson-card, .lesson-knowledge-link-card { display: flex; flex-direction: column; gap: .55rem; padding: 1.15rem; border: 1px solid rgba(115, 225, 203, .22); border-radius: 14px; background: rgba(12, 31, 43, .58); color: inherit; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.knowledge-topic-lesson-card:hover, .lesson-knowledge-link-card:hover { border-color: rgba(115, 225, 203, .65); transform: translateY(-2px); }
+.knowledge-topic-lesson-card span, .lesson-knowledge-link-card span { color: #79d9c4; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.knowledge-topic-lesson-card strong, .lesson-knowledge-link-card strong { color: #f2f7f8; }
+.knowledge-topic-lesson-card b, .lesson-knowledge-link-card b { color: #79d9c4; font-size: .82rem; margin-top: .35rem; }
+.lesson-knowledge-links > p { color: rgba(224, 236, 240, .72); }
+.lesson-knowledge-link-card small { color: rgba(224, 236, 240, .72); line-height: 1.55; }
+.knowledge-topic-lesson-empty { margin-top: 1.5rem; }
+@media (max-width: 640px) {
+  .knowledge-topic-lesson-grid, .lesson-knowledge-link-list { grid-template-columns: 1fr; }
+}
