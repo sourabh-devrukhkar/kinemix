@@ -40,6 +40,5 @@ Recommended branch: knowledge-library-lh04a
 Cloudflare build command: npx next build
 Output directory: out
 
-BUILD ERROR CORRECTION
-Removed duplicate COLLECTIONS declarations in both dynamic collection page files.
-Replace the two files in the existing knowledge-library-lh04a branch with these corrected versions.
+SECOND BUILD FIX
+The domain and foundation routes are separate typed collections. The domain route now uses isFoundation=false and the foundation route uses isFoundation=true, avoiding an impossible TypeScript literal comparison.

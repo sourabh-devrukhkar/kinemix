@@ -1,9 +1,10 @@
 import { knowledgeDomains } from '../../../../lib/knowledge';
+
 const COLLECTIONS = knowledgeDomains.map((item) => ({ ...item, kind: 'domain' as const }));
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-
+const COLLECTIONS = knowledgeDomains.map((item) => ({ ...item, kind: 'domain' as const }));
 
 export function generateStaticParams() {
   return COLLECTIONS.map((item) => ({ slug: item.slug }));
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export default function CollectionPage({ params }: { params: { slug: string } }) {
   const collection = COLLECTIONS.find((item) => item.slug === params.slug);
   if (!collection) notFound();
-  const isFoundation = collection.kind === 'foundation';
+  const isFoundation = false;
   return (
     <main className="knowledge-page knowledge-detail-page">
       <header className="nav-wrap">

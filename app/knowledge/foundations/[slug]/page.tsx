@@ -1,9 +1,8 @@
 import { foundationLibraries } from '../../../../lib/knowledge';
-const COLLECTIONS = foundationLibraries.map((item) => ({ ...item, kind: 'foundation' as const }));
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-
+const COLLECTIONS = foundationLibraries.map((item) => ({ ...item, kind: 'foundation' as const }));
 
 export function generateStaticParams() {
   return COLLECTIONS.map((item) => ({ slug: item.slug }));
@@ -12,7 +11,7 @@ export function generateStaticParams() {
 export default function CollectionPage({ params }: { params: { slug: string } }) {
   const collection = COLLECTIONS.find((item) => item.slug === params.slug);
   if (!collection) notFound();
-  const isFoundation = collection.kind === 'foundation';
+  const isFoundation = true;
   return (
     <main className="knowledge-page knowledge-detail-page">
       <header className="nav-wrap">
