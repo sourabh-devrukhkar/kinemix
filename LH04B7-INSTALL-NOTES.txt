@@ -1,0 +1,42 @@
+KINEMIX LH-04B7 — KNOWLEDGE LIBRARY INTEGRATION
+================================================
+
+This package extends the existing project without restructuring it.
+
+Added:
+- lib/knowledge-articles/catalog.ts
+  - Builds a static topic catalogue from the existing nine domain and six foundation collections in lib/knowledge.ts.
+  - Provides stable topic IDs, article mapping, and coverage counts.
+  - Explicitly maps the Electronics pilot article to the Electronics topic and the matching shared-foundation topic.
+- app/knowledge/topics/[topicId]/page.tsx
+  - Static topic detail pages for each topic area currently listed in the collection maps.
+  - Displays mapped articles and their real workflow status, or a clear not-mapped-yet message.
+- Updated domain and foundation collection pages so topic cards open their topic pages.
+- Updated Knowledge Library homepage with transparent topic-mapping coverage.
+- Responsive styling in app/globals.css.
+
+Important scope note:
+The current project collection maps contain 6 topic areas in each of 9 domain collections and 6 foundation collections (90 current collection-map topic entries). These are not the 900 chapter outlines from the approved master curriculum. LH-04B7 does not claim that the full 900 chapter outlines or all foundation syllabus topics have been imported. Those require the canonical curriculum data and a subsequent complete mapping pass. Only explicit article mappings are shown; no relationships or article records are invented.
+
+Preserved:
+- Existing LH-04B1 and LH-04B2 type/schema systems.
+- LH-04B2 loader and validation.
+- LH-04B3 content-block components.
+- LH-04B4 article viewer and routes.
+- LH-04B5 relationship engine.
+- LH-04B6 quality metadata.
+- Existing lesson and domain pages.
+
+Install:
+Upload the complete project contents to the feature branch, preserving folder paths.
+Do not change Cloudflare build settings. Wait for the preview build, then test:
+1. Knowledge Library homepage coverage panel.
+2. All nine domain collection pages and all six foundation collection pages.
+3. Topic cards open dedicated topic pages.
+4. Electronics > Electrical quantities topic opens the pilot article.
+5. Electronics and Digital Technology > Voltage, current and resistance also opens the pilot article.
+6. Unmapped topic pages clearly state that no article is mapped yet.
+7. Existing article relationships, quality metadata, Learning Hub and lesson pages still work.
+8. Mobile layout.
+
+Do not merge until preview testing passes.
