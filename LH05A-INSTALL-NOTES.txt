@@ -1,0 +1,35 @@
+KINEMIX LH-05A — MASTER CURRICULUM INVENTORY
+Version 1.0
+
+WHAT THIS PACKAGE ADDS
+- Recovered master curriculum inventory from the user-provided LH-02A/LH-02B/LH-02C complete conversation history.
+- Structured JSON inventory at content/curriculum/lh05a-master-inventory.json.
+- Public CSV downloads for the recovered domain chapter outlines, foundation topics, and source reconciliation gaps.
+- New website page at /knowledge/curriculum.
+- Links to the inventory from the Knowledge Library and Knowledge Quality pages.
+- Updated quality-audit explanation with the corrected 81-module / 810-chapter target and the recovered 807 chapter headings.
+
+SOURCE-FAITHFUL COUNTS
+- 9 engineering domains.
+- 9 modules per domain = 81 planned modules.
+- 10 chapters per module = 810 planned domain chapter outlines.
+- 807 chapter headings are present in the detailed syllabus text supplied in the conversation-history file.
+- 3 chapter slots are absent from that source and are explicitly flagged, not invented:
+  * Mechanical Engineering, Module 01: Chapters 1.9 and 1.10.
+  * Electronics, Module 02: Chapter 2.10.
+- 6 foundation libraries with 62 topic entries (F01 has 12; F02-F06 have 10 each).
+- 7,404 chapter outline bullet items captured from the supplied detailed syllabuses.
+
+IMPORTANT
+The original LH-02B completion summary says 810 chapter outlines, but the detailed chapter-heading lists in the supplied chat history yield 807. The inventory preserves the approved target and flags the three missing source entries for recovery/approval. Do not silently create replacement chapter titles.
+
+NEW URL
+/knowledge/curriculum
+
+DOWNLOADS
+/downloads/lh05a-domain-chapter-inventory.csv
+/downloads/lh05a-foundation-topic-inventory.csv
+/downloads/lh05a-reconciliation-gaps.csv
+/downloads/lh05a-master-inventory.json
+
+NO EXISTING KNOWLEDGE TYPE SYSTEMS, ARTICLE LOADER, LESSON DATA, OR CURRICULUM ROUTES WERE RESTRUCTURED.

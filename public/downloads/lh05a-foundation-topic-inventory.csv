@@ -1,0 +1,63 @@
+﻿foundation_id,foundation_title,topic_id,topic_title,primary_connections
+F01,Mathematics for Engineering,F01.1,Arithmetic and algebra,All nine domains.
+F01,Mathematics for Engineering,F01.2,Equations and inequalities,All nine domains.
+F01,Mathematics for Engineering,F01.3,Geometry and trigonometry,All nine domains.
+F01,Mathematics for Engineering,F01.4,Functions and graphs,All nine domains.
+F01,Mathematics for Engineering,F01.5,Coordinate geometry,All nine domains.
+F01,Mathematics for Engineering,F01.6,Differential calculus,All nine domains.
+F01,Mathematics for Engineering,F01.7,Integral calculus,All nine domains.
+F01,Mathematics for Engineering,F01.8,Differential equations,All nine domains.
+F01,Mathematics for Engineering,F01.9,Linear algebra and matrices,All nine domains.
+F01,Mathematics for Engineering,F01.10,Probability and statistics,All nine domains.
+F01,Mathematics for Engineering,F01.11,Numerical methods,All nine domains.
+F01,Mathematics for Engineering,F01.12,Optimization and engineering mathematics,All nine domains.
+F02,Physics for Engineering,F02.1,Units and measurement,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.2,Motion and kinematics,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.3,Forces and Newton's laws,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.4,"Work, energy and power","Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.5,Rotational motion,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.6,Heat and thermodynamics,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.7,Waves and oscillations,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.8,Electricity and magnetism,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.9,Modern physics foundations,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F02,Physics for Engineering,F02.10,Experimental measurement and uncertainty,"Mechanical, Electronics, Electrical, Robotics and Control Systems."
+F03,Programming and Computational Thinking,F03.1,Computational thinking,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.2,Algorithms and flowcharts,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.3,Programming fundamentals,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.4,Variables and data types,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.5,Conditions and loops,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.6,Functions and modular programming,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.7,Arrays and data structures,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.8,Object-oriented programming,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.9,Debugging and testing,"Computer Science, AI, Robotics, Automation and IoT."
+F03,Programming and Computational Thinking,F03.10,Version control and software development,"Computer Science, AI, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.1,Electrical quantities,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.2,Basic circuit theory,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.3,Electronic components,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.4,Semiconductor fundamentals,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.5,Analog electronics,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.6,Digital electronics,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.7,Number systems and binary logic,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.8,Logic gates and Boolean algebra,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.9,Sensors and actuators,"Electronics, Electrical, Robotics, Automation and IoT."
+F04,Electronics and Digital Technology,F04.10,Measurement and instrumentation,"Electronics, Electrical, Robotics, Automation and IoT."
+F05,Computer Systems and Networks,F05.1,Computer architecture,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.2,Operating systems,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.3,Memory and storage,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.4,Data representation,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.5,Networking fundamentals,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.6,Internet protocols,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.7,Client-server architecture,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.8,Databases,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.9,Cloud computing,"Computer Science, AI, Automation and IoT."
+F05,Computer Systems and Networks,F05.10,Cybersecurity fundamentals,"Computer Science, AI, Automation and IoT."
+F06,Engineering Design and Research,F06.1,Engineering problem-solving,All nine domains.
+F06,Engineering Design and Research,F06.2,Requirements analysis,All nine domains.
+F06,Engineering Design and Research,F06.3,System design,All nine domains.
+F06,Engineering Design and Research,F06.4,Engineering drawings,All nine domains.
+F06,Engineering Design and Research,F06.5,Simulation and modelling,All nine domains.
+F06,Engineering Design and Research,F06.6,Prototyping,All nine domains.
+F06,Engineering Design and Research,F06.7,Testing and validation,All nine domains.
+F06,Engineering Design and Research,F06.8,Technical documentation,All nine domains.
+F06,Engineering Design and Research,F06.9,Engineering ethics and sustainability,All nine domains.
+F06,Engineering Design and Research,F06.10,Research methods and innovation,All nine domains.

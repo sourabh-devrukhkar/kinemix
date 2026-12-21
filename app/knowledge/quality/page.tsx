@@ -14,7 +14,7 @@ export default function KnowledgeQualityPage() {
     <main className="knowledge-page knowledge-audit-page">
       <header className="nav-wrap">
         <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
-        <nav className="nav-links knowledge-nav"><Link href="/knowledge">Knowledge Library</Link><Link href="/learning">Learning Hub</Link><Link href="/">Home</Link></nav>
+        <nav className="nav-links knowledge-nav"><Link href="/knowledge">Knowledge Library</Link><Link href="/knowledge/curriculum">Curriculum inventory</Link><Link href="/learning">Learning Hub</Link><Link href="/">Home</Link></nav>
         <Link className="nav-cta" href="/knowledge">Back to library <span>↗</span></Link>
       </header>
 
@@ -44,7 +44,7 @@ export default function KnowledgeQualityPage() {
         <h2>System integrity is not the same as <em>curriculum completion.</em></h2>
         <div className="knowledge-audit-two">
           <div><h3>Current article status</h3><p>{audit.draftArticles} draft article(s); {audit.publishedArticles} published article(s).</p><p>Draft content remains visibly labelled and is not represented as approved or published.</p></div>
-          <div><h3>Coverage boundary</h3><p>The current collection catalogue contains 90 topic entries (six per collection). It does not yet represent all 900 domain chapter outlines or the full foundation topic catalogues.</p><p>Additional curriculum import, article authoring, technical review and educational review remain required.</p></div>
+          <div><h3>Coverage boundary</h3><p>The current collection catalogue contains 90 topic entries (six per collection). The recovered LH-02 curriculum target is 81 modules and 810 domain chapter outlines; the supplied detailed syllabus text contains 807 chapter headings, with three source gaps flagged in the LH-05A inventory. The six foundation libraries contain 62 recovered foundation topics.</p><p>Additional curriculum import, article authoring, technical review and educational review remain required.</p></div>
         </div>
         <div className="knowledge-audit-actions">
           <Link className="btn primary" href="/knowledge">Explore Knowledge Library ↗</Link>
