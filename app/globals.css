@@ -476,3 +476,30 @@
 .knowledge-audit-two p{color:var(--muted,#aab7c8);line-height:1.7}
 .knowledge-audit-actions{display:flex;flex-wrap:wrap;gap:.8rem}
 @media(max-width:760px){.knowledge-audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.knowledge-audit-two{grid-template-columns:1fr}.knowledge-audit-grid article{min-height:110px;padding:1rem}.knowledge-audit-grid article strong{font-size:2rem}}
+
+/* LH-05A master curriculum inventory */
+.curriculum-inventory-hero{padding-top:clamp(5rem,10vw,9rem);padding-bottom:3rem}
+.curriculum-inventory-hero h1{font-size:clamp(3rem,7vw,6.5rem);line-height:.98;letter-spacing:-.055em;margin:1.2rem 0}
+.curriculum-inventory-hero h1 em,.curriculum-inventory-reconciliation h2 em,.curriculum-inventory-domains h2 em,.curriculum-inventory-foundations h2 em{color:var(--mint,#75f0cf);font-style:normal}
+.curriculum-inventory-hero>p,.curriculum-inventory-reconciliation>p{max-width:850px;color:var(--muted,#aab7c8);line-height:1.75}
+.curriculum-inventory-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.curriculum-inventory-stats article{min-height:120px;padding:1.25rem;border:1px solid rgba(160,190,210,.16);border-radius:15px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;justify-content:space-between}
+.curriculum-inventory-stats strong{font-size:2.35rem;letter-spacing:-.04em;color:var(--mint,#75f0cf)}
+.curriculum-inventory-stats span,.curriculum-domain-details summary small,.curriculum-module-details summary small,.curriculum-chapter-details summary small{font-size:.68rem;letter-spacing:.04em;color:var(--muted,#aab7c8)}
+.curriculum-inventory-reconciliation h2,.curriculum-inventory-domains h2,.curriculum-inventory-foundations h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:1rem 0}
+.curriculum-gap-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.5rem 0}
+.curriculum-gap-list article{padding:1.1rem;border:1px solid rgba(255,190,100,.25);border-radius:13px;background:rgba(255,190,100,.045);display:flex;flex-direction:column;gap:.45rem}
+.curriculum-gap-list span,.curriculum-gap-list b{font-size:.82rem;color:var(--muted,#aab7c8);line-height:1.5}.curriculum-gap-list b{color:#ffca80}
+.curriculum-inventory-note{border-left:2px solid var(--mint,#75f0cf);padding-left:1rem}
+.curriculum-download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.4rem}
+.curriculum-download-grid a{display:flex;flex-direction:column;gap:.5rem;padding:1.15rem;border:1px solid rgba(160,190,210,.16);border-radius:13px;text-decoration:none;color:var(--text,#edf5f3);background:rgba(255,255,255,.025)}
+.curriculum-download-grid a:hover{border-color:rgba(117,240,207,.5)}.curriculum-download-grid span{font-size:.8rem;line-height:1.5;color:var(--muted,#aab7c8)}
+.curriculum-domain-details,.curriculum-foundation-grid article{border:1px solid rgba(160,190,210,.16);border-radius:13px;background:rgba(255,255,255,.02);margin:.75rem 0;overflow:hidden}
+.curriculum-domain-details>summary,.curriculum-module-details>summary,.curriculum-chapter-details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.1rem}
+.curriculum-domain-details>summary::-webkit-details-marker,.curriculum-module-details>summary::-webkit-details-marker,.curriculum-chapter-details>summary::-webkit-details-marker{display:none}
+.curriculum-domain-details>summary span{font-weight:650}.curriculum-module-list{padding:0 .8rem .8rem}
+.curriculum-module-details{border-top:1px solid rgba(160,190,210,.12);margin:.3rem 0}.curriculum-module-details>summary{padding:.85rem}.curriculum-module-objective{font-size:.82rem;color:var(--muted,#aab7c8);line-height:1.6;margin:.3rem 1rem .65rem}
+.curriculum-chapter-list{padding:0 .75rem .75rem}.curriculum-chapter-details{border-top:1px dashed rgba(160,190,210,.13)}.curriculum-chapter-details>summary{padding:.7rem .8rem;font-size:.83rem}.curriculum-chapter-details ul,.curriculum-foundation-grid ul{margin:.1rem 1rem 1rem;padding-left:1.2rem;color:var(--muted,#aab7c8);font-size:.8rem;line-height:1.7}
+.curriculum-missing-chapter{padding:.75rem .85rem;margin:.35rem 0;border-left:2px solid #ffca80;background:rgba(255,190,100,.05);color:#ffca80;font-size:.8rem}
+.curriculum-foundation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.5rem}.curriculum-foundation-grid article{padding:1.2rem;margin:0}.curriculum-foundation-grid article>div{display:flex;justify-content:space-between;color:var(--mint,#75f0cf);font-size:.75rem}.curriculum-foundation-grid h3{font-size:1.15rem}.curriculum-foundation-grid p{font-size:.78rem;color:var(--muted,#aab7c8);line-height:1.6}
+@media(max-width:760px){.curriculum-inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.curriculum-gap-list,.curriculum-download-grid,.curriculum-foundation-grid{grid-template-columns:1fr}.curriculum-domain-details>summary,.curriculum-module-details>summary,.curriculum-chapter-details>summary{align-items:flex-start;flex-direction:column;gap:.35rem}}
