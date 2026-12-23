@@ -29,7 +29,7 @@ export function getCurriculumContentLinksForChapter(chapterId: string): Resolved
   const mapping = getCurriculumChapterMapping(chapterId);
   if (!mapping) return [];
 
-  return mapping.content.flatMap((target) => {
+  return mapping.content.flatMap<ResolvedCurriculumContentLink>((target) => {
     if (target.kind === 'knowledge-article') {
       const article = getKnowledgeArticleById(target.targetId, { includeUnpublished: true });
       if (!article) return [];

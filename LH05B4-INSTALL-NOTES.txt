@@ -51,3 +51,11 @@ Next phase
 ----------
 LH-05B5 will define cross-domain pathway records and validate their chapter
 references. The existing eight pathway concepts remain the approved source.
+
+LH-05B4 TYPE-CHECK FIX
+---------------------
+The Cloudflare preview exposed a TypeScript flatMap inference issue where
+article and lesson resolver branches returned structurally different object
+shapes. The callback now explicitly declares ResolvedCurriculumContentLink as
+its flatMap result type. This preserves the runtime behavior and data model;
+it only makes the intended union result explicit to TypeScript.
