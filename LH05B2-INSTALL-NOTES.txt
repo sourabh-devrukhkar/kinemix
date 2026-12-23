@@ -1,0 +1,61 @@
+KINEMIX LH-05B2 — INSTALL NOTES
+
+Purpose
+-------
+Adds the first explicit curriculum mapping dataset for every recovered LH-05A
+chapter and provides deterministic validation and lookup helpers.
+
+New/updated files
+-----------------
+content/curriculum/mappings/lh05b2-curriculum-mapping.json
+lib/curriculum-mapping/loader.ts
+lib/curriculum-mapping/validation.ts
+lib/curriculum-mapping/index.ts (exports loader and validator)
+
+Mapping coverage
+----------------
+- 807 mapping records, one for each recovered LH-05A chapter.
+- 81 module identities and nine domain identities are inherited from LH-05A.
+- Three unresolved LH-05A chapter slots remain unresolved and are not fabricated.
+- Only the existing Electronics pilot chapter is linked to actual project content.
+- The lesson EL-M01-C01-L01 is marked available because its route is present.
+- The article EL-KB-M01-001 is marked under-review because its source record is
+  draft and its technical and educational reviews are pending.
+- No prerequisite, foundation or cross-domain relationships are guessed.
+- No pathway is marked published or invented in this phase.
+
+Validation
+----------
+The validator checks chapter/module/domain references, duplicate chapter
+mappings, source inventory counts, content target basics, foundation IDs,
+relationship references and pathway chapter references. It reports errors and
+warnings without silently changing data.
+
+Expected initial report
+-----------------------
+Recovered chapter mappings: 807
+Mapped chapters: 1
+Unmapped chapters: 806
+Knowledge article targets: 1 (under review)
+Lesson targets: 1 (available)
+Prerequisite relationships: 0
+Foundation relationships: 0
+Cross-domain relationships: 0
+Pathways: 0
+
+These zero relationship counts mean relationships have not yet been reviewed
+and recorded; they do not mean the curriculum has no such relationships.
+
+Compatibility
+-------------
+- Preserves the existing LH-05A inventory and LH-05B1 type/schema foundation.
+- Does not modify either existing knowledge type system or article content.
+- Does not change existing routes, UI, package configuration or Cloudflare
+  build settings.
+- JSON is statically imported for compatibility with the existing Next.js
+  static-export approach.
+
+Next phase
+----------
+LH-05B3 will add reviewed foundation and prerequisite relationships. No
+automatic semantic inference is performed in this phase.

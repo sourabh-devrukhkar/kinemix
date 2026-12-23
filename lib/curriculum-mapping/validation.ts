@@ -1,0 +1,172 @@
+/**
+ * KINEMIX LH-05B2 — deterministic validation for curriculum mapping records.
+ * This validator checks references and structural integrity without inferring
+ * missing relationships or treating planned content as published.
+ */
+import inventory from '../../content/curriculum/lh05a-master-inventory.json';
+import type { CurriculumMappingDataset } from './types';
+import {
+  CURRICULUM_CHAPTER_ID_PATTERN,
+  CURRICULUM_DOMAIN_ID_PATTERN,
+  CURRICULUM_MODULE_ID_PATTERN,
+  CURRICULUM_FOUNDATION_ID_PATTERN,
+  CURRICULUM_FOUNDATION_TOPIC_ID_PATTERN,
+  CURRICULUM_PATHWAY_SLUG_PATTERN,
+} from './schema';
+
+export interface CurriculumMappingValidationIssue {
+  severity: 'error' | 'warning';
+  code: string;
+  message: string;
+  recordId?: string;
+}
+
+export interface CurriculumMappingValidationReport {
+  valid: boolean;
+  expectedChapterCount: number;
+  recoveredChapterCount: number;
+  mappingRecordCount: number;
+  mappedChapterCount: number;
+  unmappedChapterCount: number;
+  articleTargetCount: number;
+  lessonTargetCount: number;
+  availableTargetCount: number;
+  underReviewTargetCount: number;
+  relationshipCounts: {
+    prerequisites: number;
+    foundations: number;
+    crossDomain: number;
+    pathways: number;
+  };
+  issues: CurriculumMappingValidationIssue[];
+}
+
+const knownDomains = new Set(inventory.domains.map((domain) => domain.id));
+const knownModules = new Set(
+  inventory.domains.flatMap((domain) => domain.modules.map((module) => module.id)),
+);
+const knownChapters = new Set(
+  inventory.domains.flatMap((domain) =>
+    domain.modules.flatMap((module) => module.chapters.map((chapter) => chapter.id)),
+  ),
+);
+const knownFoundationIds = new Set(inventory.foundations.map((foundation) => foundation.id));
+const knownFoundationTopicIds = new Set(
+  inventory.foundations.flatMap((foundation) =>
+    foundation.topics.map((topic: { id: string }) => topic.id),
+  ),
+);
+
+export function validateCurriculumMappingDataset(
+  dataset: CurriculumMappingDataset,
+): CurriculumMappingValidationReport {
+  const issues: CurriculumMappingValidationIssue[] = [];
+  const seenChapterIds = new Set<string>();
+
+  if (dataset.schemaVersion !== 1) {
+    issues.push({ severity: 'error', code: 'UNSUPPORTED_SCHEMA', message: 'Unsupported mapping schema version.' });
+  }
+
+  if (dataset.sourceInventory.id !== 'lh05a-master-inventory') {
+    issues.push({ severity: 'error', code: 'SOURCE_INVENTORY_ID', message: 'Dataset does not reference the LH-05A master inventory.' });
+  }
+
+  if (dataset.sourceInventory.expectedChapterCount !== inventory.counts.expectedDomainChapterOutlines ||
+      dataset.sourceInventory.recoveredChapterCount !== inventory.counts.capturedDomainChapterOutlines ||
+      dataset.sourceInventory.unresolvedChapterGaps !== inventory.counts.unresolvedChapterOutlineGaps) {
+    issues.push({ severity: 'error', code: 'SOURCE_COUNTS_MISMATCH', message: 'Mapping source counts do not match the LH-05A inventory.' });
+  }
+
+  for (const record of dataset.chapterMappings) {
+    if (!CURRICULUM_CHAPTER_ID_PATTERN.test(record.chapterId)) {
+      issues.push({ severity: 'error', code: 'INVALID_CHAPTER_ID', message: `Invalid chapter ID: ${record.chapterId}`, recordId: record.chapterId });
+    }
+    if (seenChapterIds.has(record.chapterId)) {
+      issues.push({ severity: 'error', code: 'DUPLICATE_CHAPTER_MAPPING', message: `Duplicate mapping for ${record.chapterId}.`, recordId: record.chapterId });
+    }
+    seenChapterIds.add(record.chapterId);
+
+    if (!knownChapters.has(record.chapterId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_CHAPTER', message: `Chapter ${record.chapterId} is not in LH-05A.`, recordId: record.chapterId });
+    }
+    if (!knownModules.has(record.moduleId) || !CURRICULUM_MODULE_ID_PATTERN.test(record.moduleId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_MODULE', message: `Unknown module ${record.moduleId}.`, recordId: record.chapterId });
+    }
+    if (!knownDomains.has(record.domainId) || !CURRICULUM_DOMAIN_ID_PATTERN.test(record.domainId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_DOMAIN', message: `Unknown domain ${record.domainId}.`, recordId: record.chapterId });
+    }
+    if (!record.content.length && record.reviewStatus === 'verified') {
+      issues.push({ severity: 'error', code: 'VERIFIED_WITHOUT_CONTENT', message: 'A mapping with no content cannot be marked verified.', recordId: record.chapterId });
+    }
+    for (const target of record.content) {
+      if (!target.targetId.trim()) {
+        issues.push({ severity: 'error', code: 'EMPTY_CONTENT_TARGET', message: 'Content target ID cannot be empty.', recordId: record.chapterId });
+      }
+      if (target.status === 'available' && !target.href) {
+        issues.push({ severity: 'warning', code: 'AVAILABLE_WITHOUT_ROUTE', message: `Available target ${target.targetId} has no internal route.`, recordId: record.chapterId });
+      }
+    }
+  }
+
+  for (const relation of dataset.prerequisiteRelationships) {
+    if (!knownChapters.has(relation.sourceChapterId) || !knownChapters.has(relation.targetChapterId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_PREREQUISITE_CHAPTER', message: `Prerequisite relationship ${relation.id} references an unknown chapter.`, recordId: relation.id });
+    }
+  }
+  for (const relation of dataset.foundationRelationships) {
+    if (!knownChapters.has(relation.chapterId) ||
+        !knownFoundationIds.has(relation.foundationId) ||
+        !knownFoundationTopicIds.has(relation.foundationTopicId) ||
+        !CURRICULUM_FOUNDATION_ID_PATTERN.test(relation.foundationId) ||
+        !CURRICULUM_FOUNDATION_TOPIC_ID_PATTERN.test(relation.foundationTopicId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_FOUNDATION_REFERENCE', message: `Foundation relationship ${relation.id} contains an unknown reference.`, recordId: relation.id });
+    }
+  }
+  for (const relation of dataset.crossDomainRelationships) {
+    if (!knownChapters.has(relation.sourceChapterId) || !knownChapters.has(relation.targetChapterId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_CROSS_DOMAIN_CHAPTER', message: `Cross-domain relationship ${relation.id} references an unknown chapter.`, recordId: relation.id });
+    }
+  }
+  for (const pathway of dataset.pathways) {
+    if (!CURRICULUM_PATHWAY_SLUG_PATTERN.test(pathway.slug)) {
+      issues.push({ severity: 'error', code: 'INVALID_PATHWAY_SLUG', message: `Invalid pathway slug ${pathway.slug}.`, recordId: pathway.id });
+    }
+    for (const step of pathway.steps) {
+      if (!knownChapters.has(step.chapterId)) {
+        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_CHAPTER', message: `Pathway ${pathway.id} references unknown chapter ${step.chapterId}.`, recordId: pathway.id });
+      }
+    }
+  }
+
+  const articleTargetCount = dataset.chapterMappings.reduce(
+    (total, record) => total + record.content.filter((target) => target.kind === 'knowledge-article').length, 0,
+  );
+  const lessonTargetCount = dataset.chapterMappings.reduce(
+    (total, record) => total + record.content.filter((target) => target.kind === 'lesson').length, 0,
+  );
+  const mappedChapterCount = dataset.chapterMappings.filter((record) => record.content.length > 0).length;
+
+  return {
+    valid: !issues.some((issue) => issue.severity === 'error'),
+    expectedChapterCount: dataset.sourceInventory.expectedChapterCount,
+    recoveredChapterCount: dataset.sourceInventory.recoveredChapterCount,
+    mappingRecordCount: dataset.chapterMappings.length,
+    mappedChapterCount,
+    unmappedChapterCount: dataset.chapterMappings.length - mappedChapterCount,
+    articleTargetCount,
+    lessonTargetCount,
+    availableTargetCount: dataset.chapterMappings.reduce(
+      (total, record) => total + record.content.filter((target) => target.status === 'available').length, 0,
+    ),
+    underReviewTargetCount: dataset.chapterMappings.reduce(
+      (total, record) => total + record.content.filter((target) => target.status === 'under-review').length, 0,
+    ),
+    relationshipCounts: {
+      prerequisites: dataset.prerequisiteRelationships.length,
+      foundations: dataset.foundationRelationships.length,
+      crossDomain: dataset.crossDomainRelationships.length,
+      pathways: dataset.pathways.length,
+    },
+    issues,
+  };
+}
