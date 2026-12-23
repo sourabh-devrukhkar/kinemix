@@ -1,0 +1,61 @@
+KINEMIX — LH-05B9 INSTALL NOTES
+================================
+
+Phase: LH-05B9 — Curriculum Mapping Tests and Release
+Base: latest supplied main ZIP (2026-12-23)
+Approach: preserve the existing Next.js 14 static-export / Cloudflare Pages project.
+
+WHAT THIS PHASE ADDS
+--------------------
+1. scripts/lh05b9-curriculum-release-audit.mjs
+   A dependency-free Node.js audit of the committed LH-05A inventory,
+   LH-05B2 chapter mapping dataset, LH-05B3 relationship records and
+   LH-05B5 pathway catalog.
+2. npm script:
+   npm run audit:curriculum
+3. reports/lh05b9-curriculum-release-audit.json
+   Machine-readable audit report.
+4. reports/lh05b9-curriculum-release-audit.md
+   Human-readable release summary.
+
+AUDIT RUN
+---------
+The audit was run against this package before delivery:
+  LH-05B9 audit PASS: 0 error(s), 0 warning(s).
+  Inventory: 807 recovered / 810 planned; 3 source gaps retained.
+  9 domains; 81 modules; 807 chapter mapping records.
+  1 chapter has explicit content links; 806 remain unmapped.
+  2 explicit content targets: 1 article and 1 lesson.
+  81 module prerequisite source records; 75 explicit module-reference edges.
+  34 domain-foundation relationships.
+  8 pathways; all 8 remain Draft.
+
+IMPORTANT DATA INTEGRITY NOTES
+------------------------------
+- The three unresolved source gaps are retained exactly; no chapter headings
+  have been invented:
+    Mechanical Engineering, Module 01: 1.9 and 1.10
+    Electronics, Module 02: 2.10
+- 81 module prerequisite records and 34 domain-foundation relationships
+  remain pending review. They are not enforced learner gates.
+- No chapter-level prerequisite, foundation or cross-domain relationships
+  have been fabricated.
+- All eight pathway records remain Draft, with no invented chapter sequence,
+  entry requirements, assessments or projects.
+- Only the existing pilot article and lesson are treated as explicit content
+  targets. The article is under review; the lesson route is available.
+- This audit checks structural consistency and explicit references. It does
+  not certify educational correctness or publish content.
+
+GITHUB / CLOUDFLARE WORKFLOW
+----------------------------
+1. Create branch: curriculum-mapping-release-lh05b9 (from main).
+2. Extract this ZIP and upload the project files to that branch, replacing
+   matching files and adding the new files.
+3. Commit and wait for the Cloudflare preview build.
+4. In the preview, run `npm run audit:curriculum` if a shell is available,
+   and check existing site pages.
+5. Do not merge until preview checks pass.
+6. Merge to main and wait for the production deployment to succeed.
+
+No database, framework, route, or existing type-system migration is included.
