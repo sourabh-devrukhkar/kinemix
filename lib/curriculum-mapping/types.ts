@@ -139,6 +139,32 @@ export interface CurriculumLearningPathway {
   updatedAt: string;
 }
 
+
+/**
+ * Module prerequisite evidence captured verbatim from LH-05A. Module references
+ * are candidates for sequencing review, not automatically enforced gates.
+ */
+export interface CurriculumModulePrerequisiteRecord {
+  moduleId: string;
+  domainId: string;
+  sourcePrerequisiteText: string;
+  referencedModuleIds: string[];
+  reviewStatus: CurriculumMappingReviewStatus;
+  reviewNote?: string;
+  reviewedAt?: string;
+}
+
+/** Domain-level foundation connection explicitly stated in LH-05A. */
+export interface CurriculumDomainFoundationRelationship {
+  id: string;
+  foundationId: string;
+  domainId: string;
+  sourceConnectionText: string;
+  reviewStatus: CurriculumMappingReviewStatus;
+  reviewNote?: string;
+  reviewedAt?: string;
+}
+
 export interface CurriculumMappingDataset {
   schemaVersion: 1;
   id: string;
@@ -155,6 +181,8 @@ export interface CurriculumMappingDataset {
   prerequisiteRelationships: CurriculumPrerequisiteRelationship[];
   foundationRelationships: CurriculumFoundationRelationship[];
   crossDomainRelationships: CurriculumCrossDomainRelationship[];
+  modulePrerequisiteRecords: CurriculumModulePrerequisiteRecord[];
+  domainFoundationRelationships: CurriculumDomainFoundationRelationship[];
   pathways: CurriculumLearningPathway[];
   createdAt: string;
   updatedAt: string;

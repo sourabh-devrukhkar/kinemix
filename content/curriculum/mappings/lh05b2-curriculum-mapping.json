@@ -7296,5 +7296,1068 @@
   "crossDomainRelationships": [],
   "pathways": [],
   "createdAt": "2026-12-23",
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-23",
+  "modulePrerequisiteRecords": [
+    {
+      "moduleId": "ME-M01",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Basic algebra, geometry and introductory physics.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M02",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Module 01, algebra, trigonometry and introductory calculus as topics progress.",
+      "referencedModuleIds": [
+        "ME-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M03",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Engineering mechanics, algebra, trigonometry and basic calculus.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M04",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Basic physics, chemistry and introductory mechanical engineering.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M05",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Modules 01–04, especially statics, dynamics and strength of materials.",
+      "referencedModuleIds": [
+        "ME-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M06",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Algebra, basic calculus, physics and introductory mechanics.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M07",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Mathematics, physics, engineering mechanics and introductory calculus.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M08",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Basic geometry, spatial reasoning and computer literacy. Engineering mechanics becomes necessary for advanced analysis.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "ME-M09",
+      "domainId": "ME",
+      "sourcePrerequisiteText": "Modules 01–08, with topic-specific mathematical and technical prerequisites.",
+      "referencedModuleIds": [
+        "ME-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M01",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Basic arithmetic and algebra.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M02",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Module 01, introductory physics and basic circuit analysis.",
+      "referencedModuleIds": [
+        "EL-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M03",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Modules 01 and 02.",
+      "referencedModuleIds": [
+        "EL-M01",
+        "EL-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M04",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Basic mathematics and introductory circuit fundamentals.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M05",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Modules 01–03 and introductory digital electronics.",
+      "referencedModuleIds": [
+        "EL-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M06",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Basic programming, digital electronics and introductory circuit theory.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M07",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Modules 01, 03, 05 and 06.",
+      "referencedModuleIds": [
+        "EL-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M08",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Modules 01–06 and basic electronic circuit design.",
+      "referencedModuleIds": [
+        "EL-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EL-M09",
+      "domainId": "EL",
+      "sourcePrerequisiteText": "Modules 01–08, with advanced mathematics and programming requirements depending on the chosen topic.",
+      "referencedModuleIds": [
+        "EL-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M01",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Basic arithmetic and algebra.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M02",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Module 01, basic physics and introductory mathematics.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M03",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Module 01 and basic mathematics.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M04",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Modules 01–03, electromagnetic fundamentals and introductory calculus.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M05",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Modules 01–04 and three-phase circuit fundamentals.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M06",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Modules 01, 02 and 04; basic electronics is recommended.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M07",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Modules 01, 03 and 05.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M08",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Modules 01, 04, 05 and 06.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "EE-M09",
+      "domainId": "EE",
+      "sourcePrerequisiteText": "Modules 01–08, with advanced mathematics and computing requirements depending on the specialization.",
+      "referencedModuleIds": [
+        "EE-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M01",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Basic arithmetic and computer literacy.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M02",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Basic mathematics and Module 01.",
+      "referencedModuleIds": [
+        "CS-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M03",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Module 01 and the relevant mathematics from Module 02.",
+      "referencedModuleIds": [
+        "CS-M01",
+        "CS-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M04",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Module 01 and introductory mathematics.",
+      "referencedModuleIds": [
+        "CS-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M05",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Modules 01 and 02.",
+      "referencedModuleIds": [
+        "CS-M01",
+        "CS-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M06",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Modules 01 and 04.",
+      "referencedModuleIds": [
+        "CS-M01",
+        "CS-M04"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M07",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Modules 01 and 05.",
+      "referencedModuleIds": [
+        "CS-M01",
+        "CS-M05"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M08",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Modules 01, 04, 05 and 07.",
+      "referencedModuleIds": [
+        "CS-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CS-M09",
+      "domainId": "CS",
+      "sourcePrerequisiteText": "Modules 01–08, with advanced mathematics and programming experience depending on specialization.",
+      "referencedModuleIds": [
+        "CS-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M01",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Basic mathematics and computer literacy.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M02",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Module 01 and basic mathematics.",
+      "referencedModuleIds": [
+        "RB-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M03",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Basic physics and introductory electronics.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M04",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Modules 01 and 03, with introductory programming knowledge.",
+      "referencedModuleIds": [
+        "RB-M01",
+        "RB-M03"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M05",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Modules 01 and 02, with foundational mechanics and linear algebra.",
+      "referencedModuleIds": [
+        "RB-M01",
+        "RB-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M06",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Modules 02, 03, 04 and 05.",
+      "referencedModuleIds": [
+        "RB-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M07",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Modules 02, 03 and 04, with basic programming and mathematics.",
+      "referencedModuleIds": [
+        "RB-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M08",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Modules 01–07, with depth depending on specialization.",
+      "referencedModuleIds": [
+        "RB-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "RB-M09",
+      "domainId": "RB",
+      "sourcePrerequisiteText": "Modules 01–08 and a strong foundation in mathematics, programming and control.",
+      "referencedModuleIds": [
+        "RB-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M01",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Basic mathematics and computer literacy.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M02",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Module 01 and basic electrical concepts.",
+      "referencedModuleIds": [
+        "AU-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M03",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 01 and 02.",
+      "referencedModuleIds": [
+        "AU-M01",
+        "AU-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M04",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 01–03 and basic programming logic.",
+      "referencedModuleIds": [
+        "AU-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M05",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 01–04.",
+      "referencedModuleIds": [
+        "AU-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M06",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 02, 03 and 04.",
+      "referencedModuleIds": [
+        "AU-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M07",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 01, 04 and 05.",
+      "referencedModuleIds": [
+        "AU-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M08",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 01–07.",
+      "referencedModuleIds": [
+        "AU-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AU-M09",
+      "domainId": "AU",
+      "sourcePrerequisiteText": "Modules 01–08.",
+      "referencedModuleIds": [
+        "AU-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M01",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Basic mathematics and computer literacy.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M02",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Module 01 and basic mathematics.",
+      "referencedModuleIds": [
+        "AI-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M03",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 01 and 02.",
+      "referencedModuleIds": [
+        "AI-M01",
+        "AI-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M04",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 01–03.",
+      "referencedModuleIds": [
+        "AI-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M05",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 02–04, particularly linear algebra, calculus and programming.",
+      "referencedModuleIds": [
+        "AI-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M06",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 02–05.",
+      "referencedModuleIds": [
+        "AI-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M07",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 02–05 and introductory Python programming.",
+      "referencedModuleIds": [
+        "AI-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M08",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 01–05, with probability, programming and machine learning foundations.",
+      "referencedModuleIds": [
+        "AI-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "AI-M09",
+      "domainId": "AI",
+      "sourcePrerequisiteText": "Modules 01–08 and a strong foundation in mathematics, programming and machine learning.",
+      "referencedModuleIds": [
+        "AI-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M01",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Basic mathematics and physics.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M02",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Module 01 and basic algebra.",
+      "referencedModuleIds": [
+        "CT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M03",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 01 and 02.",
+      "referencedModuleIds": [
+        "CT-M01",
+        "CT-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M04",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 01–03.",
+      "referencedModuleIds": [
+        "CT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M05",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 02–04.",
+      "referencedModuleIds": [
+        "CT-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M06",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 02–05, particularly linear algebra, differential equations and transfer functions.",
+      "referencedModuleIds": [
+        "CT-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M07",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 02–06 and introductory programming.",
+      "referencedModuleIds": [
+        "CT-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M08",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 02–07 and a strong understanding of classical and modern control.",
+      "referencedModuleIds": [
+        "CT-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "CT-M09",
+      "domainId": "CT",
+      "sourcePrerequisiteText": "Modules 01–08, with strong mathematics, programming and control theory foundations.",
+      "referencedModuleIds": [
+        "CT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M01",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Basic mathematics and computer literacy.",
+      "referencedModuleIds": [],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M02",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Module 01.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M03",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01 and 02.",
+      "referencedModuleIds": [
+        "IOT-M01",
+        "IOT-M02"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M04",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01–03.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M05",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01–04.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M06",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01–05 and introductory Python.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M07",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01–05 and basic networking.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M08",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01–07.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    },
+    {
+      "moduleId": "IOT-M09",
+      "domainId": "IOT",
+      "sourcePrerequisiteText": "Modules 01–08 and a strong foundation in embedded systems, networking and programming.",
+      "referencedModuleIds": [
+        "IOT-M01"
+      ],
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from the approved LH-05A module prerequisite field; confirm sequencing before treating as an enforced learner gate."
+    }
+  ],
+  "domainFoundationRelationships": [
+    {
+      "id": "F01-ME",
+      "foundationId": "F01",
+      "domainId": "ME",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-EL",
+      "foundationId": "F01",
+      "domainId": "EL",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-EE",
+      "foundationId": "F01",
+      "domainId": "EE",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-CS",
+      "foundationId": "F01",
+      "domainId": "CS",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-RB",
+      "foundationId": "F01",
+      "domainId": "RB",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-AU",
+      "foundationId": "F01",
+      "domainId": "AU",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-AI",
+      "foundationId": "F01",
+      "domainId": "AI",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-CT",
+      "foundationId": "F01",
+      "domainId": "CT",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F01-IOT",
+      "foundationId": "F01",
+      "domainId": "IOT",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F02-EL",
+      "foundationId": "F02",
+      "domainId": "EL",
+      "sourceConnectionText": "Mechanical, Electronics, Electrical, Robotics and Control Systems.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F02-RB",
+      "foundationId": "F02",
+      "domainId": "RB",
+      "sourceConnectionText": "Mechanical, Electronics, Electrical, Robotics and Control Systems.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F02-CT",
+      "foundationId": "F02",
+      "domainId": "CT",
+      "sourceConnectionText": "Mechanical, Electronics, Electrical, Robotics and Control Systems.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F03-CS",
+      "foundationId": "F03",
+      "domainId": "CS",
+      "sourceConnectionText": "Computer Science, AI, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F03-RB",
+      "foundationId": "F03",
+      "domainId": "RB",
+      "sourceConnectionText": "Computer Science, AI, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F03-AU",
+      "foundationId": "F03",
+      "domainId": "AU",
+      "sourceConnectionText": "Computer Science, AI, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F03-AI",
+      "foundationId": "F03",
+      "domainId": "AI",
+      "sourceConnectionText": "Computer Science, AI, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F03-IOT",
+      "foundationId": "F03",
+      "domainId": "IOT",
+      "sourceConnectionText": "Computer Science, AI, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F04-EL",
+      "foundationId": "F04",
+      "domainId": "EL",
+      "sourceConnectionText": "Electronics, Electrical, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F04-RB",
+      "foundationId": "F04",
+      "domainId": "RB",
+      "sourceConnectionText": "Electronics, Electrical, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F04-AU",
+      "foundationId": "F04",
+      "domainId": "AU",
+      "sourceConnectionText": "Electronics, Electrical, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F04-IOT",
+      "foundationId": "F04",
+      "domainId": "IOT",
+      "sourceConnectionText": "Electronics, Electrical, Robotics, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F05-CS",
+      "foundationId": "F05",
+      "domainId": "CS",
+      "sourceConnectionText": "Computer Science, AI, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F05-AU",
+      "foundationId": "F05",
+      "domainId": "AU",
+      "sourceConnectionText": "Computer Science, AI, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F05-AI",
+      "foundationId": "F05",
+      "domainId": "AI",
+      "sourceConnectionText": "Computer Science, AI, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F05-IOT",
+      "foundationId": "F05",
+      "domainId": "IOT",
+      "sourceConnectionText": "Computer Science, AI, Automation and IoT.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-ME",
+      "foundationId": "F06",
+      "domainId": "ME",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-EL",
+      "foundationId": "F06",
+      "domainId": "EL",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-EE",
+      "foundationId": "F06",
+      "domainId": "EE",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-CS",
+      "foundationId": "F06",
+      "domainId": "CS",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-RB",
+      "foundationId": "F06",
+      "domainId": "RB",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-AU",
+      "foundationId": "F06",
+      "domainId": "AU",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-AI",
+      "foundationId": "F06",
+      "domainId": "AI",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-CT",
+      "foundationId": "F06",
+      "domainId": "CT",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    },
+    {
+      "id": "F06-IOT",
+      "foundationId": "F06",
+      "domainId": "IOT",
+      "sourceConnectionText": "All nine domains.",
+      "reviewStatus": "pending",
+      "reviewNote": "Captured from LH-05A foundation primaryConnections at domain level; not yet assigned to individual chapters."
+    }
+  ]
 }

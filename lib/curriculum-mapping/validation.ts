@@ -36,6 +36,8 @@ export interface CurriculumMappingValidationReport {
     prerequisites: number;
     foundations: number;
     crossDomain: number;
+    modulePrerequisites: number;
+    domainFoundations: number;
     pathways: number;
   };
   issues: CurriculumMappingValidationIssue[];
@@ -127,6 +129,22 @@ export function validateCurriculumMappingDataset(
       issues.push({ severity: 'error', code: 'UNKNOWN_CROSS_DOMAIN_CHAPTER', message: `Cross-domain relationship ${relation.id} references an unknown chapter.`, recordId: relation.id });
     }
   }
+  for (const record of dataset.modulePrerequisiteRecords ?? []) {
+    if (!knownModules.has(record.moduleId) || !knownDomains.has(record.domainId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_MODULE_PREREQUISITE_SOURCE', message: `Module prerequisite record ${record.moduleId} references an unknown module or domain.`, recordId: record.moduleId });
+    }
+    for (const targetModuleId of record.referencedModuleIds) {
+      if (!knownModules.has(targetModuleId)) {
+        issues.push({ severity: 'error', code: 'UNKNOWN_MODULE_PREREQUISITE_TARGET', message: `Module ${record.moduleId} references unknown prerequisite module ${targetModuleId}.`, recordId: record.moduleId });
+      }
+    }
+  }
+  for (const relation of dataset.domainFoundationRelationships ?? []) {
+    if (!knownDomains.has(relation.domainId) || !knownFoundationIds.has(relation.foundationId)) {
+      issues.push({ severity: 'error', code: 'UNKNOWN_DOMAIN_FOUNDATION_REFERENCE', message: `Domain-foundation relationship ${relation.id} contains an unknown reference.`, recordId: relation.id });
+    }
+  }
+
   for (const pathway of dataset.pathways) {
     if (!CURRICULUM_PATHWAY_SLUG_PATTERN.test(pathway.slug)) {
       issues.push({ severity: 'error', code: 'INVALID_PATHWAY_SLUG', message: `Invalid pathway slug ${pathway.slug}.`, recordId: pathway.id });
@@ -165,6 +183,8 @@ export function validateCurriculumMappingDataset(
       prerequisites: dataset.prerequisiteRelationships.length,
       foundations: dataset.foundationRelationships.length,
       crossDomain: dataset.crossDomainRelationships.length,
+      modulePrerequisites: (dataset.modulePrerequisiteRecords ?? []).length,
+      domainFoundations: (dataset.domainFoundationRelationships ?? []).length,
       pathways: dataset.pathways.length,
     },
     issues,
