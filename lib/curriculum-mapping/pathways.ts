@@ -28,3 +28,18 @@ export function getCurriculumLearningPathwaysByDomain(domainId: string): Curricu
 export function getCurriculumPathwayValidation() {
   return validateCurriculumPathways(pathways);
 }
+
+
+/** Compact catalog summary for future Learning Hub and pathway UI integration. */
+export function getCurriculumPathwayCatalogSummary() {
+  const validation = getCurriculumPathwayValidation();
+  return {
+    total: pathways.length,
+    draft: pathways.filter((pathway) => pathway.status === 'draft').length,
+    inDevelopment: pathways.filter((pathway) => pathway.status === 'in-development').length,
+    inReview: pathways.filter((pathway) => pathway.status === 'review').length,
+    published: pathways.filter((pathway) => pathway.status === 'published').length,
+    valid: validation.valid,
+    issues: validation.issues,
+  };
+}

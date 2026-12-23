@@ -225,44 +225,123 @@ export function validateCurriculumMappingDataset(
 }
 
 
-/** Validate pathway catalog records without requiring unfinished draft steps. */
+/**
+ * LH-05B6 — comprehensive pathway catalog validation.
+ *
+ * Draft pathways may intentionally have no steps, entry requirements,
+ * assessments or projects. Published pathways must contain an ordered
+ * sequence. Validation checks explicit references only; it never invents
+ * missing curriculum relationships.
+ */
 export function validateCurriculumPathways(
   pathways: import('./types').CurriculumLearningPathway[],
-): { valid: boolean; pathwayCount: number; issues: CurriculumMappingValidationIssue[] } {
+): { valid: boolean; pathwayCount: number; statusCounts: Record<string, number>; issues: CurriculumMappingValidationIssue[] } {
   const issues: CurriculumMappingValidationIssue[] = [];
   const ids = new Set<string>();
   const slugs = new Set<string>();
+  const knownPathwayStatuses = new Set(['draft', 'in-development', 'review', 'published']);
+
   for (const pathway of pathways) {
-    if (ids.has(pathway.id)) {
-      issues.push({ severity: 'error', code: 'DUPLICATE_PATHWAY_ID', message: `Duplicate pathway ID ${pathway.id}.`, recordId: pathway.id });
+    const recordId = pathway.id || '(missing pathway ID)';
+    if (!pathway.id.trim() || ids.has(pathway.id)) {
+      issues.push({ severity: 'error', code: 'DUPLICATE_OR_EMPTY_PATHWAY_ID', message: `Pathway ID is empty or duplicated: ${pathway.id}.`, recordId });
     }
-    if (slugs.has(pathway.slug) || !CURRICULUM_PATHWAY_SLUG_PATTERN.test(pathway.slug)) {
-      issues.push({ severity: 'error', code: 'INVALID_OR_DUPLICATE_PATHWAY_SLUG', message: `Invalid or duplicate pathway slug ${pathway.slug}.`, recordId: pathway.id });
+    if (!pathway.slug.trim() || slugs.has(pathway.slug) || !CURRICULUM_PATHWAY_SLUG_PATTERN.test(pathway.slug)) {
+      issues.push({ severity: 'error', code: 'INVALID_OR_DUPLICATE_PATHWAY_SLUG', message: `Pathway slug is empty, invalid or duplicated: ${pathway.slug}.`, recordId });
     }
     ids.add(pathway.id);
     slugs.add(pathway.slug);
+
+    if (!pathway.title.trim() || !pathway.summary.trim()) {
+      issues.push({ severity: 'error', code: 'MISSING_PATHWAY_DESCRIPTION', message: `Pathway ${recordId} must have a title and summary.`, recordId });
+    }
+    if (!knownPathwayStatuses.has(pathway.status)) {
+      issues.push({ severity: 'error', code: 'INVALID_PATHWAY_STATUS', message: `Pathway ${recordId} has an unsupported status.`, recordId });
+    }
+    if (!pathway.version.trim()) {
+      issues.push({ severity: 'error', code: 'MISSING_PATHWAY_VERSION', message: `Pathway ${recordId} has no version.`, recordId });
+    }
+    if (Number.isNaN(Date.parse(pathway.createdAt)) || Number.isNaN(Date.parse(pathway.updatedAt))) {
+      issues.push({ severity: 'error', code: 'INVALID_PATHWAY_DATE', message: `Pathway ${recordId} has an invalid createdAt or updatedAt date.`, recordId });
+    }
+
+    const pathwayDomains = new Set<string>();
     for (const domainId of pathway.domainIds) {
       if (!knownDomains.has(domainId)) {
-        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_DOMAIN', message: `Pathway ${pathway.id} references unknown domain ${domainId}.`, recordId: pathway.id });
+        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_DOMAIN', message: `Pathway ${recordId} references unknown domain ${domainId}.`, recordId });
       }
+      if (pathwayDomains.has(domainId)) {
+        issues.push({ severity: 'error', code: 'DUPLICATE_PATHWAY_DOMAIN', message: `Pathway ${recordId} repeats domain ${domainId}.`, recordId });
+      }
+      pathwayDomains.add(domainId);
     }
+    if (pathwayDomains.size < 2) {
+      issues.push({ severity: 'warning', code: 'PATHWAY_NOT_CROSS_DOMAIN', message: `Pathway ${recordId} currently includes fewer than two distinct domains.`, recordId });
+    }
+
+    const stepIds = new Set<string>();
     const stepOrders = new Set<number>();
     for (const step of pathway.steps) {
+      if (!step.id.trim() || stepIds.has(step.id)) {
+        issues.push({ severity: 'error', code: 'DUPLICATE_OR_EMPTY_PATHWAY_STEP_ID', message: `Pathway ${recordId} has an empty or duplicate step ID.`, recordId });
+      }
+      stepIds.add(step.id);
       if (!knownChapters.has(step.chapterId)) {
-        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_CHAPTER', message: `Pathway ${pathway.id} references unknown chapter ${step.chapterId}.`, recordId: pathway.id });
+        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_CHAPTER', message: `Pathway ${recordId} references unknown chapter ${step.chapterId}.`, recordId });
       }
       if (!Number.isInteger(step.order) || step.order < 1 || stepOrders.has(step.order)) {
-        issues.push({ severity: 'error', code: 'INVALID_PATHWAY_STEP_ORDER', message: `Pathway ${pathway.id} has an invalid or duplicate step order.`, recordId: pathway.id });
+        issues.push({ severity: 'error', code: 'INVALID_PATHWAY_STEP_ORDER', message: `Pathway ${recordId} has an invalid or duplicate step order.`, recordId });
       }
       stepOrders.add(step.order);
     }
-    if (pathway.status === 'published' && pathway.steps.length === 0) {
-      issues.push({ severity: 'error', code: 'PUBLISHED_PATHWAY_WITHOUT_STEPS', message: `Published pathway ${pathway.id} has no learning steps.`, recordId: pathway.id });
+    if (pathway.status === 'published') {
+      if (pathway.steps.length === 0) {
+        issues.push({ severity: 'error', code: 'PUBLISHED_PATHWAY_WITHOUT_STEPS', message: `Published pathway ${recordId} has no learning steps.`, recordId });
+      }
+      const sortedOrders = Array.from(stepOrders).sort((a, b) => a - b);
+      if (sortedOrders.some((order, index) => order !== index + 1)) {
+        issues.push({ severity: 'error', code: 'NON_CONTIGUOUS_PUBLISHED_STEPS', message: `Published pathway ${recordId} must have step orders starting at 1 with no gaps.`, recordId });
+      }
+    }
+
+    for (const chapterId of pathway.entryRequirements) {
+      if (!knownChapters.has(chapterId)) {
+        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_ENTRY_REQUIREMENT', message: `Pathway ${recordId} has unknown entry requirement ${chapterId}.`, recordId });
+      }
+    }
+
+    const assessmentIds = new Set<string>();
+    for (const assessment of pathway.assessments) {
+      if (!assessment.id.trim() || assessmentIds.has(assessment.id)) {
+        issues.push({ severity: 'error', code: 'DUPLICATE_OR_EMPTY_PATHWAY_ASSESSMENT_ID', message: `Pathway ${recordId} has an empty or duplicate assessment ID.`, recordId });
+      }
+      assessmentIds.add(assessment.id);
+      if (!assessment.title.trim()) {
+        issues.push({ severity: 'error', code: 'MISSING_PATHWAY_ASSESSMENT_TITLE', message: `Assessment ${assessment.id} in ${recordId} has no title.`, recordId });
+      }
+      if (assessment.afterStepId && !stepIds.has(assessment.afterStepId)) {
+        issues.push({ severity: 'error', code: 'UNKNOWN_ASSESSMENT_STEP_REFERENCE', message: `Assessment ${assessment.id} references unknown step ${assessment.afterStepId}.`, recordId });
+      }
+    }
+
+    const projectIds = new Set<string>();
+    for (const projectId of pathway.projectIds) {
+      if (!projectId.trim() || projectIds.has(projectId)) {
+        issues.push({ severity: 'error', code: 'DUPLICATE_OR_EMPTY_PATHWAY_PROJECT_ID', message: `Pathway ${recordId} has an empty or duplicate project ID.`, recordId });
+      }
+      projectIds.add(projectId);
     }
   }
+
+  const statusCounts: Record<string, number> = { draft: 0, 'in-development': 0, review: 0, published: 0 };
+  for (const pathway of pathways) {
+    if (pathway.status in statusCounts) statusCounts[pathway.status] += 1;
+  }
+
   return {
     valid: !issues.some((issue) => issue.severity === 'error'),
     pathwayCount: pathways.length,
+    statusCounts,
     issues,
   };
 }

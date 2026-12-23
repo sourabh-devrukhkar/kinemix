@@ -1,0 +1,47 @@
+KINEMIX LH-05B6 — INSTALL NOTES
+
+Purpose
+-------
+Strengthens the LH-05B5 pathway catalog loader and validation. This phase
+builds on the existing JSON catalog and helper functions; it does not replace
+the mapping dataset, migrate types, add a database, or publish incomplete paths.
+
+Files updated
+-------------
+lib/curriculum-mapping/validation.ts
+lib/curriculum-mapping/pathways.ts
+LH05B6-INSTALL-NOTES.txt
+
+Validation coverage
+-------------------
+- Unique, non-empty pathway IDs and slugs.
+- Required title, summary and version fields.
+- Supported pathway status and parseable dates.
+- Known, non-duplicated domain IDs.
+- Explicit chapter references in pathway steps and entry requirements.
+- Unique step IDs and positive, unique step orders.
+- Published pathways require a contiguous ordered step sequence.
+- Unique assessment IDs, required assessment titles and valid optional
+  afterStepId references.
+- Unique, non-empty project IDs.
+- Draft pathways are allowed to have empty steps, entry requirements,
+  assessments and project IDs.
+
+Catalog summary
+---------------
+getCurriculumPathwayCatalogSummary() returns total counts by lifecycle status,
+validation validity and validation issues for future UI integration.
+
+Data integrity decisions
+------------------------
+- Existing eight pathway records are unchanged.
+- All eight remain draft.
+- No chapter sequence, entry requirement, assessment, project, learner level,
+  or relationship has been invented.
+- Existing LH-05B1 through LH-05B5 files and data remain in place.
+- No visible route/UI or Cloudflare configuration changes are included.
+
+Next phase
+----------
+LH-05B7 will build the curriculum/pathway UI only after pathway data has
+sufficient reviewed content for responsible display.
