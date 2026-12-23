@@ -1,0 +1,178 @@
+[
+  {
+    "id": "PATH-01",
+    "slug": "robotics-and-autonomous-systems",
+    "title": "Robotics and Autonomous Systems",
+    "summary": "An interdisciplinary pathway connecting mechanical systems, electronics, programming, artificial intelligence, control systems and robotics.",
+    "description": "An interdisciplinary pathway connecting mechanical systems, electronics, programming, artificial intelligence, control systems and robotics.",
+    "domainIds": [
+      "ME",
+      "EL",
+      "CS",
+      "AI",
+      "CT",
+      "RB"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-02",
+    "slug": "industrial-automation-and-smart-manufacturing",
+    "title": "Industrial Automation and Smart Manufacturing",
+    "summary": "A pathway connecting automation with electrical, mechanical, control and connected-industry concepts.",
+    "description": "A pathway connecting automation with electrical, mechanical, control and connected-industry concepts.",
+    "domainIds": [
+      "ME",
+      "EE",
+      "AU",
+      "CT",
+      "IOT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-03",
+    "slug": "embedded-systems-and-electronics",
+    "title": "Embedded Systems and Electronics",
+    "summary": "A pathway connecting electronics, programming, computer systems and connected-device concepts.",
+    "description": "A pathway connecting electronics, programming, computer systems and connected-device concepts.",
+    "domainIds": [
+      "EL",
+      "CS",
+      "IOT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-04",
+    "slug": "ai-and-intelligent-engineering",
+    "title": "AI and Intelligent Engineering",
+    "summary": "A pathway connecting programming, mathematics, artificial intelligence, robotics and control concepts.",
+    "description": "A pathway connecting programming, mathematics, artificial intelligence, robotics and control concepts.",
+    "domainIds": [
+      "CS",
+      "AI",
+      "RB",
+      "CT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-05",
+    "slug": "iot-and-connected-systems",
+    "title": "IoT and Connected Systems",
+    "summary": "A pathway connecting electronics, networks, programming, automation and Internet of Things concepts.",
+    "description": "A pathway connecting electronics, networks, programming, automation and Internet of Things concepts.",
+    "domainIds": [
+      "EL",
+      "CS",
+      "AU",
+      "IOT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-06",
+    "slug": "control-and-mechatronic-systems",
+    "title": "Control and Mechatronic Systems",
+    "summary": "A pathway connecting mechanical, electronics, electrical, robotics and control systems concepts.",
+    "description": "A pathway connecting mechanical, electronics, electrical, robotics and control systems concepts.",
+    "domainIds": [
+      "ME",
+      "EL",
+      "EE",
+      "RB",
+      "CT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-07",
+    "slug": "mechanical-and-mechatronics-engineering",
+    "title": "Mechanical and Mechatronics Engineering",
+    "summary": "A pathway connecting mechanical engineering with electronics, control and automation.",
+    "description": "A pathway connecting mechanical engineering with electronics, control and automation.",
+    "domainIds": [
+      "ME",
+      "EL",
+      "AU",
+      "CT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "PATH-08",
+    "slug": "smart-industry-and-cyber-physical-systems",
+    "title": "Smart Industry and Cyber-Physical Systems",
+    "summary": "An integrated pathway connecting relevant engineering domains in connected industrial and cyber-physical systems.",
+    "description": "An integrated pathway connecting relevant engineering domains in connected industrial and cyber-physical systems.",
+    "domainIds": [
+      "ME",
+      "EL",
+      "EE",
+      "CS",
+      "RB",
+      "AU",
+      "AI",
+      "CT",
+      "IOT"
+    ],
+    "entryRequirements": [],
+    "steps": [],
+    "assessments": [],
+    "projectIds": [],
+    "status": "draft",
+    "version": "1.0.0",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23"
+  }
+]

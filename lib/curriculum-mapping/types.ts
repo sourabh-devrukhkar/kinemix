@@ -127,7 +127,8 @@ export interface CurriculumLearningPathway {
   title: string;
   summary: string;
   description?: string;
-  level: CurriculumLearningLevel;
+  /** Optional until the pathway's intended learner level is formally approved. */
+  level?: CurriculumLearningLevel;
   /** Domain IDs included in this pathway. */
   domainIds: string[];
   /** Explicit entry requirements; these must reference known chapter IDs when populated. */
