@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCurriculumLearningPathways, getCurriculumLearningPathwayBySlug } from '../../../../lib/curriculum-mapping/pathways';
 import inventory from '../../../../content/curriculum/lh05a-master-inventory.json';
+import { knowledgeDomains } from '../../../../lib/knowledge';
+import { getCurriculumContentLinksForChapter } from '../../../../lib/curriculum-mapping/content-links';
 
 export const dynamicParams = false;
 
@@ -15,6 +17,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 const domainNames = new Map(inventory.domains.map((domain) => [domain.id, domain.title]));
+const domainSlugs: Record<string, string> = {
+  ME: 'mechanical-engineering', EL: 'electronics', EE: 'electrical-engineering',
+  CS: 'computer-science', RB: 'robotics', AU: 'automation',
+  AI: 'artificial-intelligence', CT: 'control-systems', IOT: 'internet-of-things',
+};
 
 function statusLabel(status: string) {
   return status === 'in-development' ? 'In development' : status === 'review' ? 'Under review' : status === 'published' ? 'Available' : 'Draft';
@@ -43,14 +50,19 @@ export default function LearningPathwayDetailPage({ params }: { params: { slug: 
         <div className="pathway-detail-section">
           <div className="section-kicker">01 — CONNECTED DOMAINS</div>
           <h2>Disciplines in this <em>pathway.</em></h2>
-          <div className="pathway-domain-list">{pathway.domainIds.map((id) => <div key={id}><span>{id}</span><strong>{domainNames.get(id) ?? id}</strong></div>)}</div>
+          <div className="pathway-domain-list">{pathway.domainIds.map((id) => {
+            const slug = domainSlugs[id];
+            return <div key={id}><span>{id}</span><strong>{domainNames.get(id) ?? id}</strong>{slug ? <Link href={`/knowledge/domains/${slug}`}>Open knowledge collection ↗</Link> : null}</div>;
+          })}</div>
         </div>
 
         <div className="pathway-detail-section">
           <div className="section-kicker">02 — LEARNING SEQUENCE</div>
           <h2>The route will be <em>mapped.</em></h2>
           {pathway.steps.length ? (
-            <ol className="pathway-step-list">{[...pathway.steps].sort((a, b) => a.order - b.order).map((step) => <li key={step.id}><span>STEP {String(step.order).padStart(2, '0')}</span><strong>{step.label ?? step.chapterId}</strong><p>{step.rationale ?? step.chapterId}</p></li>)}</ol>
+            <ol className="pathway-step-list">{[...pathway.steps].sort((a, b) => a.order - b.order).map((step) => <li key={step.id}><span>STEP {String(step.order).padStart(2, '0')}</span><strong>{step.label ?? step.chapterId}</strong><p>{step.rationale ?? step.chapterId}</p>
+              {getCurriculumContentLinksForChapter(step.chapterId).length ? <div className="pathway-resource-links"><span>LINKED LEARNING RESOURCES</span>{getCurriculumContentLinksForChapter(step.chapterId).map((resource) => <Link href={resource.href} key={`${resource.kind}-${resource.targetId}`}>{resource.title} · {resource.available ? 'Available' : 'Under review'} ↗</Link>)}</div> : null}
+            </li>)}</ol>
           ) : <div className="pathway-pending"><strong>Detailed sequence not published yet.</strong><p>The pathway concept is recorded, but its chapter order is still awaiting curriculum mapping and review. No sequence has been assumed or invented.</p></div>}
         </div>
 

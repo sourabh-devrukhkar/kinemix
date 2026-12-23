@@ -1,0 +1,39 @@
+KINEMIX LH-05B8 — Learning Hub and Knowledge Library Integration
+===============================================================
+
+This package builds on the current LH-05B1 through LH-05B7 project state.
+It preserves the existing Next.js App Router, static export and Cloudflare Pages
+workflow. No type-system migration, database, or new content relationships are
+introduced.
+
+Changes:
+- Learning Hub (/learning): adds a connected-resources section linking the
+  pathway catalog, Knowledge Library, master curriculum and available pilot lesson.
+- Knowledge domain collections: show the draft cross-domain pathways that
+  explicitly list that domain, using the approved domain ID mapping.
+- Pathway detail pages: participating domains link to their Knowledge Library
+  collections. If a future pathway step has an explicit curriculum chapter
+  mapping, its recorded article/lesson resources are displayed using the
+  LH-05B4 resolver. No resources are attached to pathway steps unless the
+  step itself names a chapter.
+- Existing article-to-lesson navigation is retained; it already uses the
+  article's explicit lessonIds.
+
+No pathway sequences, prerequisites, assessments, projects, article mappings,
+or lesson mappings have been invented. All eight pathways remain Draft.
+The existing three LH-05A source reconciliation gaps are unchanged.
+
+Files updated:
+- app/learning/page.tsx
+- app/learning/pathways/[slug]/page.tsx
+- app/knowledge/domains/[slug]/page.tsx
+- app/globals.css
+
+Installation:
+1. Create branch learning-knowledge-integration-lh05b8 from main.
+2. Extract this ZIP and upload the project files, replacing matching files.
+3. Commit to the branch and wait for the Cloudflare preview build.
+4. Test /learning, /learning/pathways, all pathway details, all nine
+   /knowledge/domains/<slug> pages, /knowledge/articles/introduction-to-electrical-quantities,
+   /lessons/EL-M01-C01-L01, /knowledge/curriculum and mobile layouts.
+5. Merge only after preview verification succeeds.
