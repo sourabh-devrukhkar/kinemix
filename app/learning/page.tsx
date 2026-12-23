@@ -68,6 +68,15 @@ export default function LearningHubPage() {
         </div>
       </section>
 
+      <section className="learning-library-connect section-pad">
+        <div className="section-head"><div><div className="section-kicker">05 — KNOWLEDGE TO PRACTICE</div><h2>Move between<br/><em>learning resources.</em></h2></div><p>Connect interdisciplinary pathways with domain knowledge, the master curriculum, articles and guided lessons.</p></div>
+        <div className="learning-library-grid">
+          <Link href="/learning/pathways"><span>01 / CROSS-DOMAIN</span><h3>Learning pathways</h3><p>Explore eight interdisciplinary routes across KINEMIX domains.</p><b>Explore pathways ↗</b></Link>
+          <Link href="/knowledge"><span>02 / REFERENCE</span><h3>Knowledge Library</h3><p>Browse nine domain collections and six shared foundation libraries.</p><b>Browse knowledge ↗</b></Link>
+          <Link href="/knowledge/curriculum"><span>03 / STRUCTURE</span><h3>Master curriculum</h3><p>Explore the curriculum inventory and its recorded chapter outlines.</p><b>View curriculum ↗</b></Link>
+          <Link href="/lessons/EL-M01-C01-L01"><span>04 / GUIDED STUDY</span><h3>Pilot lesson</h3><p>Open the available Electronics lesson and its guided learning experience.</p><b>Start lesson ↗</b></Link>
+        </div>
+      </section>
       <section className="learning-kin section-pad">
         <div className="learning-kin-symbol"><span>K</span><i>✳</i></div>
         <div><div className="section-kicker">04 — YOUR ENGINEERING COMPANION</div><h2>Meet <em>KIN.</em></h2><p>Your future AI learning companion is being developed to help unpack complex ideas, guide project thinking and support your engineering journey.</p><Link className="btn outline" href="/#mentor">Discover KIN <span>↗</span></Link></div>

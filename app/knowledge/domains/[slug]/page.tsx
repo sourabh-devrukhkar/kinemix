@@ -2,8 +2,20 @@ import { knowledgeDomains } from '../../../../lib/knowledge';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getKnowledgeTopicEntries } from '../../../../lib/knowledge-articles/catalog';
+import { getCurriculumLearningPathwaysByDomain } from '../../../../lib/curriculum-mapping/pathways';
 
 const COLLECTIONS = knowledgeDomains.map((item) => ({ ...item, kind: 'domain' as const }));
+const DOMAIN_IDS: Record<string, string> = {
+  'mechanical-engineering': 'ME',
+  electronics: 'EL',
+  'electrical-engineering': 'EE',
+  'computer-science': 'CS',
+  robotics: 'RB',
+  automation: 'AU',
+  'artificial-intelligence': 'AI',
+  'control-systems': 'CT',
+  'internet-of-things': 'IOT',
+};
 
 export function generateStaticParams() {
   return COLLECTIONS.map((item) => ({ slug: item.slug }));
@@ -27,6 +39,17 @@ export default function CollectionPage({ params }: { params: { slug: string } })
         <div className="knowledge-detail-symbol">{collection.icon}</div>
         <div className="knowledge-detail-index">{isFoundation ? 'FOUNDATION LIBRARY' : 'ENGINEERING DOMAIN'} / COLLECTION</div>
         <h1>{collection.title}</h1><div className="knowledge-detail-tags">{collection.tags}</div><p>{collection.desc}</p>
+      </section>
+      <section className="knowledge-pathway-connect section-pad">
+        <div className="section-head"><div><div className="section-kicker">CONNECTED LEARNING</div><h2>Pathways that include<br/><em>this domain.</em></h2></div><p>Explore interdisciplinary routes that list this discipline as a participating domain. Pathway sequences remain in draft until mapped and reviewed.</p></div>
+        <div className="knowledge-pathway-grid">
+          {getCurriculumLearningPathwaysByDomain(DOMAIN_IDS[collection.slug] ?? '').map((pathway) => (
+            <Link className="knowledge-pathway-card" href={`/learning/pathways/${pathway.slug}`} key={pathway.id}>
+              <span>{pathway.id} · DRAFT</span><h3>{pathway.title}</h3><p>{pathway.summary}</p><b>Explore pathway ↗</b>
+            </Link>
+          ))}
+        </div>
+        <Link className="knowledge-back" href="/learning/pathways">VIEW ALL CROSS-DOMAIN PATHWAYS →</Link>
       </section>
       <section className="knowledge-topic-section section-pad">
         <div className="section-head"><div><div className="section-kicker">01 — COLLECTION MAP</div><h2>Explore the<br/><em>topic areas.</em></h2></div><p>This is the initial topic map. Detailed articles, references and learning activities will be added in subsequent LH-04 milestones.</p></div>
