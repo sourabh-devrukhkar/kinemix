@@ -1,0 +1,43 @@
+KINEMIX — LH-05B7 INSTALL NOTES
+Curriculum and Learning Pathway UI
+==================================
+
+What this phase adds
+- /learning/pathways: cross-domain pathway catalog for all eight approved pathway concepts.
+- /learning/pathways/[slug]: static-export detail pages for each pathway.
+- Learning Hub navigation and a new section linking to the pathway catalog.
+- Domain names resolved from the existing LH-05A master inventory.
+- Status indicators and transparent empty-state messaging.
+
+Important content integrity rules
+- All eight pathways remain in their existing Draft status.
+- No chapter order, entry requirements, assessments, or projects have been invented.
+- The detail pages clearly state when sequence and supporting content are not yet published.
+- Existing LH-05A inventory, LH-05B mapping data, loaders, validators, and article type systems are retained.
+
+Files added
+- app/learning/pathways/page.tsx
+- app/learning/pathways/[slug]/page.tsx
+- LH05B7-INSTALL-NOTES.txt
+
+Files updated
+- app/learning/page.tsx
+- app/globals.css
+
+Implementation
+- Uses the existing Next.js App Router and static export.
+- Detail routes are generated with generateStaticParams from the existing pathway loader.
+- No database, new dependency, or type-system migration.
+- Existing pathway data and validation utilities are not modified.
+
+Preview checks
+1. Open /learning/pathways and confirm eight pathway cards appear.
+2. Open each card and confirm its detail page loads.
+3. Confirm every pathway shows Draft.
+4. Confirm domain lists match the stored pathway domain IDs.
+5. Confirm sequence, requirements, assessments, and projects show pending/not specified states.
+6. Test navigation back to the catalog and Learning Hub.
+7. Test mobile layout.
+8. Recheck /, /learning, /knowledge, /knowledge/curriculum, /lessons/EL-M01-C01-L01, and existing article routes.
+
+Do not merge until Cloudflare preview and regression checks pass.

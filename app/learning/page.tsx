@@ -13,7 +13,7 @@ export default function LearningHubPage() {
       <header className="nav-wrap">
         <Link className="brand" href="/"><span className="brand-mark">K<span>✳</span></span><span>KINEMIX</span></Link>
         <nav className="nav-links learning-nav">
-          <Link href="/">Home</Link><Link href="/knowledge">Knowledge Library</Link><Link href="#domains">Domains</Link><Link href="#paths">Learning paths</Link><Link href="#approach">How to learn</Link>
+          <Link href="/">Home</Link><Link href="/knowledge">Knowledge Library</Link><Link href="#domains">Domains</Link><Link href="/learning/pathways">Cross-domain pathways</Link><Link href="#approach">How to learn</Link>
         </nav>
         <Link className="nav-cta" href="/#mentor">Meet KIN <span>↗</span></Link>
       </header>
@@ -57,6 +57,15 @@ export default function LearningHubPage() {
       <section className="learning-paths section-pad" id="paths">
         <div className="section-head"><div><div className="section-kicker">03 — FIND YOUR MOMENTUM</div><h2>Three ways to<br/><em>move forward.</em></h2></div><p>Use these broad routes to orient your learning. Detailed curricula and lesson sequences will be added in subsequent releases.</p></div>
         <div className="learning-path-grid">{paths.map((path) => <article key={path.number}><span className="learning-path-number">{path.number}</span><small>{path.level}</small><h3>{path.title}</h3><p>{path.description}</p><div>{path.tags}</div></article>)}</div>
+      </section>
+
+      <section className="learning-paths section-pad learning-cross-domain">
+        <div className="section-head"><div><div className="section-kicker">04 — CONNECTED ENGINEERING ROUTES</div><h2>Explore cross-domain<br/><em>pathways.</em></h2></div><p>Discover eight interdisciplinary pathway concepts that connect the nine KINEMIX engineering domains.</p></div>
+        <div className="learning-path-grid">
+          <article><span className="learning-path-number">08</span><small>PATHWAY CONCEPTS</small><h3>Eight connected routes</h3><p>Explore robotics, smart manufacturing, embedded systems, AI, IoT, control and more.</p><div><Link href="/learning/pathways">Explore all pathways ↗</Link></div></article>
+          <article><span className="learning-path-number">09</span><small>ENGINEERING DOMAINS</small><h3>One connected ecosystem</h3><p>Move between disciplines and understand how mechanical, electronic and intelligent systems interact.</p><div><Link href="/knowledge/curriculum">View master curriculum ↗</Link></div></article>
+          <article><span className="learning-path-number">DRAFT</span><small>TRANSPARENT PROGRESS</small><h3>Sequences under development</h3><p>Pathway concepts are visible now; detailed chapter sequences will be published after review.</p><div><Link href="/learning/pathways">View pathway status ↗</Link></div></article>
+        </div>
       </section>
 
       <section className="learning-kin section-pad">
