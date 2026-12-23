@@ -50,6 +50,8 @@ export interface CurriculumContentTarget {
   href?: string;
   /** Optional note explaining why a resource is planned or unavailable. */
   notes?: string;
+  /** Verified source-record status, when the target is a Knowledge Article. */
+  sourceStatus?: 'draft' | 'technical-review' | 'educational-review' | 'approved' | 'published' | 'revision';
 }
 
 export interface CurriculumChapterMapping {

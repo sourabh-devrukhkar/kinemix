@@ -1,0 +1,61 @@
+KINEMIX LH-05B4 — INSTALL NOTES
+
+Purpose
+-------
+Verifies and resolves explicit curriculum chapter connections to existing
+Knowledge Library articles and Lesson Engine routes. It extends LH-05B1 to
+LH-05B3 without restructuring the existing systems.
+
+Files changed
+-------------
+lib/curriculum-mapping/types.ts
+lib/curriculum-mapping/validation.ts
+lib/curriculum-mapping/index.ts
+lib/curriculum-mapping/content-links.ts
+content/curriculum/mappings/lh05b2-curriculum-mapping.json
+
+Verified pilot connections
+--------------------------
+Chapter: EL-M01-C01
+- Knowledge article: EL-KB-M01-001
+  Slug route: /knowledge/articles/introduction-to-electrical-quantities
+  Actual source status: draft (technical and educational reviews pending)
+  Mapping status: under-review; not treated as published.
+- Lesson: EL-M01-C01-L01
+  Route: /lessons/EL-M01-C01-L01
+  Mapping status: available; route exists and article explicitly lists this ID.
+
+New capabilities
+----------------
+- Validation resolves article IDs against the real Knowledge Article loader.
+- Validation checks article chapter ownership, source status and slug route.
+- Validation checks lesson IDs against the current static lesson route registry.
+- Helper functions resolve content links by chapter, article or lesson.
+- Coverage summary distinguishes draft/under-review articles from available
+  lesson routes.
+
+Important
+---------
+Only the existing pilot article and lesson are linked. The article is a draft
+preview and is not labelled as published. No additional content IDs or routes
+are invented. Other chapter mappings remain unlinked until real content exists.
+
+Compatibility
+-------------
+- Uses the existing lib/knowledge-articles loader and article schema.
+- Does not change Knowledge Article content or LessonViewer.
+- Does not change existing routes, UI, Cloudflare settings or static export.
+- Keeps the LH-05A source gaps and LH-05B3 relationship records intact.
+
+Next phase
+----------
+LH-05B5 will define cross-domain pathway records and validate their chapter
+references. The existing eight pathway concepts remain the approved source.
+
+LH-05B4 TYPE-CHECK FIX
+---------------------
+The Cloudflare preview exposed a TypeScript flatMap inference issue where
+article and lesson resolver branches returned structurally different object
+shapes. The callback now explicitly declares ResolvedCurriculumContentLink as
+its flatMap result type. This preserves the runtime behavior and data model;
+it only makes the intended union result explicit to TypeScript.

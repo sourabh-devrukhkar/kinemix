@@ -813,7 +813,8 @@
           "title": "Introduction to Electrical Quantities",
           "status": "under-review",
           "href": "/knowledge/articles/introduction-to-electrical-quantities",
-          "notes": "Article record exists but is draft and both technical and educational reviews are pending; not marked available."
+          "notes": "Verified against the Knowledge Article record: status is draft; technical and educational reviews are pending. Preview route exists, but this is not published content.",
+          "sourceStatus": "draft"
         },
         {
           "kind": "lesson",
@@ -821,7 +822,7 @@
           "title": "Introduction to Electrical Quantities",
           "status": "available",
           "href": "/lessons/EL-M01-C01-L01",
-          "notes": "Existing pilot lesson route is present in the project."
+          "notes": "Verified against the existing static lesson route and the article's explicit lessonIds reference."
         }
       ],
       "reviewStatus": "pending",

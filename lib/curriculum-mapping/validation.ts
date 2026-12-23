@@ -4,6 +4,7 @@
  * missing relationships or treating planned content as published.
  */
 import inventory from '../../content/curriculum/lh05a-master-inventory.json';
+import { getKnowledgeArticleById } from '../knowledge-articles/loader';
 import type { CurriculumMappingDataset } from './types';
 import {
   CURRICULUM_CHAPTER_ID_PATTERN,
@@ -32,6 +33,8 @@ export interface CurriculumMappingValidationReport {
   lessonTargetCount: number;
   availableTargetCount: number;
   underReviewTargetCount: number;
+  verifiedArticleTargetCount: number;
+  verifiedLessonTargetCount: number;
   relationshipCounts: {
     prerequisites: number;
     foundations: number;
@@ -58,6 +61,9 @@ const knownFoundationTopicIds = new Set(
     foundation.topics.map((topic: { id: string }) => topic.id),
   ),
 );
+
+/** Mirrors the lesson IDs returned by app/lessons/[lessonId]/page.tsx static params. */
+const publishedLessonRouteIds = new Set(['EL-M01-C01-L01']);
 
 export function validateCurriculumMappingDataset(
   dataset: CurriculumMappingDataset,
@@ -103,6 +109,31 @@ export function validateCurriculumMappingDataset(
     for (const target of record.content) {
       if (!target.targetId.trim()) {
         issues.push({ severity: 'error', code: 'EMPTY_CONTENT_TARGET', message: 'Content target ID cannot be empty.', recordId: record.chapterId });
+      }
+      if (target.kind === 'knowledge-article') {
+        const article = getKnowledgeArticleById(target.targetId, { includeUnpublished: true });
+        if (!article) {
+          issues.push({ severity: 'error', code: 'UNKNOWN_ARTICLE_TARGET', message: `Knowledge article ${target.targetId} does not exist in the article loader.`, recordId: record.chapterId });
+        } else {
+          if (article.chapterId !== record.chapterId) {
+            issues.push({ severity: 'error', code: 'ARTICLE_CHAPTER_MISMATCH', message: `Article ${target.targetId} belongs to ${article.chapterId}, not ${record.chapterId}.`, recordId: record.chapterId });
+          }
+          if (target.sourceStatus && target.sourceStatus !== article.status) {
+            issues.push({ severity: 'error', code: 'ARTICLE_STATUS_MISMATCH', message: `Stored status for article ${target.targetId} does not match its source record.`, recordId: record.chapterId });
+          }
+          if (target.href !== `/knowledge/articles/${article.slug}`) {
+            issues.push({ severity: 'error', code: 'ARTICLE_ROUTE_MISMATCH', message: `Article route for ${target.targetId} does not match its slug.`, recordId: record.chapterId });
+          }
+        }
+      }
+      if (target.kind === 'lesson') {
+        if (!publishedLessonRouteIds.has(target.targetId)) {
+          issues.push({ severity: 'error', code: 'UNKNOWN_LESSON_ROUTE', message: `Lesson ${target.targetId} is not in the current static lesson route registry.`, recordId: record.chapterId });
+        }
+        const linkedArticle = getKnowledgeArticleById('EL-KB-M01-001', { includeUnpublished: true });
+        if (linkedArticle && linkedArticle.lessonIds.indexOf(target.targetId) === -1) {
+          issues.push({ severity: 'warning', code: 'LESSON_NOT_LISTED_BY_ARTICLE', message: `Lesson ${target.targetId} is not explicitly listed by the pilot article.`, recordId: record.chapterId });
+        }
       }
       if (target.status === 'available' && !target.href) {
         issues.push({ severity: 'warning', code: 'AVAILABLE_WITHOUT_ROUTE', message: `Available target ${target.targetId} has no internal route.`, recordId: record.chapterId });
@@ -176,6 +207,8 @@ export function validateCurriculumMappingDataset(
     availableTargetCount: dataset.chapterMappings.reduce(
       (total, record) => total + record.content.filter((target) => target.status === 'available').length, 0,
     ),
+    verifiedArticleTargetCount: dataset.chapterMappings.reduce((total, record) => total + record.content.filter((target) => target.kind === 'knowledge-article' && Boolean(getKnowledgeArticleById(target.targetId, { includeUnpublished: true }))).length, 0),
+    verifiedLessonTargetCount: dataset.chapterMappings.reduce((total, record) => total + record.content.filter((target) => target.kind === 'lesson' && publishedLessonRouteIds.has(target.targetId)).length, 0),
     underReviewTargetCount: dataset.chapterMappings.reduce(
       (total, record) => total + record.content.filter((target) => target.status === 'under-review').length, 0,
     ),
