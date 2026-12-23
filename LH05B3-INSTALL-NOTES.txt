@@ -1,0 +1,68 @@
+KINEMIX LH-05B3 — INSTALL NOTES
+
+Purpose
+-------
+Adds evidence-based foundation and prerequisite relationship records using only
+the approved LH-05A master inventory. It extends the LH-05B1 mapping types and
+LH-05B2 loader/validator without changing the existing approach.
+
+Files changed
+-------------
+lib/curriculum-mapping/types.ts
+lib/curriculum-mapping/schema.ts
+lib/curriculum-mapping/validation.ts
+content/curriculum/mappings/lh05b2-curriculum-mapping.json
+
+Relationship data added
+-----------------------
+1. Module prerequisite evidence:
+   - 81 records, one for each LH-05A module.
+   - Preserves the original prerequisite text verbatim.
+   - Captures explicit references to earlier numbered modules when the source
+     text names them (75 module-reference edges).
+   - All records are marked pending. These are not enforced learner gates.
+
+2. Domain-level foundation connections:
+   - 34 records derived from the primaryConnections text in the six approved
+     LH-05A foundation records.
+   - All records are marked pending.
+   - Connections remain at domain level; no chapter-level foundation mapping
+     has been inferred.
+
+Important interpretation
+------------------------
+The LH-05A inventory provides module prerequisite text and foundation-to-domain
+primary connections. It does not provide a fully reviewed chapter-level
+foundation map. Therefore this phase preserves the evidence at its actual
+granularity instead of assigning foundation topics to individual chapters.
+
+No new prerequisite chapter edges or chapter foundation edges are asserted.
+No cross-domain chapter relationships are invented.
+The three LH-05A source reconciliation gaps remain unchanged.
+
+Validator additions
+-------------------
+Checks that module prerequisite source/target IDs exist and that domain-level
+foundation relationships reference known domain and foundation IDs.
+
+Expected dataset counts
+----------------------
+Chapter mapping records: 807
+Module prerequisite evidence records: 81
+Explicit module prerequisite references: 75
+Domain-foundation relationships: 34
+All new relationship records: pending review
+
+Compatibility
+-------------
+- Preserves the existing Next.js static-export and Cloudflare Pages approach.
+- Does not change existing routes or UI.
+- Does not change either existing knowledge type system.
+- Does not introduce a database or CMS.
+- Existing mapping dataset path remains unchanged.
+
+Next phase
+----------
+LH-05B4 will connect reviewed curriculum records to verified Knowledge Library
+articles and Lesson Engine lessons. Review status must be resolved before
+relationship records are used as strict learning gates.

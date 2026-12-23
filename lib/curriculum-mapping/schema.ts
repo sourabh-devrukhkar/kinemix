@@ -79,3 +79,7 @@ export const CURRICULUM_MAPPING_PILOT_REFERENCES = {
   foundationId: 'F04',
   foundationTopicId: 'F04.1',
 } as const;
+
+
+/** LH-05B3 relationship review states are deliberately pending until reviewed. */
+export const CURRICULUM_RELATIONSHIP_SOURCE = 'lh05a-master-inventory' as const;
