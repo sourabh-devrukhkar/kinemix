@@ -223,3 +223,46 @@ export function validateCurriculumMappingDataset(
     issues,
   };
 }
+
+
+/** Validate pathway catalog records without requiring unfinished draft steps. */
+export function validateCurriculumPathways(
+  pathways: import('./types').CurriculumLearningPathway[],
+): { valid: boolean; pathwayCount: number; issues: CurriculumMappingValidationIssue[] } {
+  const issues: CurriculumMappingValidationIssue[] = [];
+  const ids = new Set<string>();
+  const slugs = new Set<string>();
+  for (const pathway of pathways) {
+    if (ids.has(pathway.id)) {
+      issues.push({ severity: 'error', code: 'DUPLICATE_PATHWAY_ID', message: `Duplicate pathway ID ${pathway.id}.`, recordId: pathway.id });
+    }
+    if (slugs.has(pathway.slug) || !CURRICULUM_PATHWAY_SLUG_PATTERN.test(pathway.slug)) {
+      issues.push({ severity: 'error', code: 'INVALID_OR_DUPLICATE_PATHWAY_SLUG', message: `Invalid or duplicate pathway slug ${pathway.slug}.`, recordId: pathway.id });
+    }
+    ids.add(pathway.id);
+    slugs.add(pathway.slug);
+    for (const domainId of pathway.domainIds) {
+      if (!knownDomains.has(domainId)) {
+        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_DOMAIN', message: `Pathway ${pathway.id} references unknown domain ${domainId}.`, recordId: pathway.id });
+      }
+    }
+    const stepOrders = new Set<number>();
+    for (const step of pathway.steps) {
+      if (!knownChapters.has(step.chapterId)) {
+        issues.push({ severity: 'error', code: 'UNKNOWN_PATHWAY_CHAPTER', message: `Pathway ${pathway.id} references unknown chapter ${step.chapterId}.`, recordId: pathway.id });
+      }
+      if (!Number.isInteger(step.order) || step.order < 1 || stepOrders.has(step.order)) {
+        issues.push({ severity: 'error', code: 'INVALID_PATHWAY_STEP_ORDER', message: `Pathway ${pathway.id} has an invalid or duplicate step order.`, recordId: pathway.id });
+      }
+      stepOrders.add(step.order);
+    }
+    if (pathway.status === 'published' && pathway.steps.length === 0) {
+      issues.push({ severity: 'error', code: 'PUBLISHED_PATHWAY_WITHOUT_STEPS', message: `Published pathway ${pathway.id} has no learning steps.`, recordId: pathway.id });
+    }
+  }
+  return {
+    valid: !issues.some((issue) => issue.severity === 'error'),
+    pathwayCount: pathways.length,
+    issues,
+  };
+}

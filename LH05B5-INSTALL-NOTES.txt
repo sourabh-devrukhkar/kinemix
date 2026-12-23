@@ -1,0 +1,64 @@
+KINEMIX LH-05B5 — INSTALL NOTES
+
+Purpose
+-------
+Adds structured data definitions for the eight cross-domain learning pathways
+approved in LH-02C, plus lookup helpers and catalog validation.
+
+New/updated files
+-----------------
+content/curriculum/pathways/lh05b5-learning-pathways.json
+lib/curriculum-mapping/pathways.ts
+lib/curriculum-mapping/validation.ts
+lib/curriculum-mapping/types.ts
+lib/curriculum-mapping/index.ts
+
+Pathway catalog
+---------------
+Eight approved pathway concepts are represented with stable IDs and slugs:
+PATH-01 Robotics and Autonomous Systems
+PATH-02 Industrial Automation and Smart Manufacturing
+PATH-03 Embedded Systems and Electronics
+PATH-04 AI and Intelligent Engineering
+PATH-05 IoT and Connected Systems
+PATH-06 Control and Mechatronic Systems
+PATH-07 Mechanical and Mechatronics Engineering
+PATH-08 Smart Industry and Cyber-Physical Systems
+
+Data integrity decisions
+------------------------
+- Domain participation follows the LH-02C pathway descriptions and uses domain
+  IDs from the LH-05A inventory.
+- All pathways remain draft.
+- Chapter steps, entry requirements, assessments and project IDs are empty
+  because the approved source establishes pathway concepts, not a reviewed
+  ordered chapter sequence or specific project assignments.
+- Per-pathway learner level is optional until formally approved; no level has
+  been guessed.
+- No pathway is published or represented as complete.
+
+Lookup helpers
+--------------
+getCurriculumLearningPathways()
+getCurriculumLearningPathwayById(id)
+getCurriculumLearningPathwayBySlug(slug)
+getCurriculumLearningPathwaysByDomain(domainId)
+getCurriculumPathwayValidation()
+
+Validation
+----------
+Checks unique pathway IDs/slugs, known participating domain IDs, valid chapter
+references and unique positive step order. A published pathway with no steps
+is rejected. Draft pathways may intentionally have no steps yet.
+
+Compatibility
+-------------
+- Keeps the current Next.js static-export and Cloudflare Pages approach.
+- No route/UI, Cloudflare setting, database or CMS changes.
+- Existing LH-05B1 through LH-05B4 data structures are preserved.
+- The mapping dataset and the three LH-05A source gaps are unchanged.
+
+Next phase
+----------
+LH-05B6 will extend pathway loading/validation and prepare the data for
+subsequent user-interface integration, without publishing incomplete paths.

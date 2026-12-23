@@ -1,0 +1,30 @@
+/**
+ * KINEMIX LH-05B5 — approved cross-domain pathway catalog.
+ * Definitions are intentionally draft until chapter sequences, prerequisites,
+ * projects and assessments are explicitly reviewed and populated.
+ */
+import pathwayData from '../../content/curriculum/pathways/lh05b5-learning-pathways.json';
+import type { CurriculumLearningPathway } from './types';
+import { validateCurriculumPathways } from './validation';
+
+const pathways = pathwayData as CurriculumLearningPathway[];
+
+export function getCurriculumLearningPathways(): CurriculumLearningPathway[] {
+  return pathways;
+}
+
+export function getCurriculumLearningPathwayById(id: string): CurriculumLearningPathway | null {
+  return pathways.find((pathway) => pathway.id === id) ?? null;
+}
+
+export function getCurriculumLearningPathwayBySlug(slug: string): CurriculumLearningPathway | null {
+  return pathways.find((pathway) => pathway.slug === slug) ?? null;
+}
+
+export function getCurriculumLearningPathwaysByDomain(domainId: string): CurriculumLearningPathway[] {
+  return pathways.filter((pathway) => pathway.domainIds.includes(domainId));
+}
+
+export function getCurriculumPathwayValidation() {
+  return validateCurriculumPathways(pathways);
+}
