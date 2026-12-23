@@ -1,0 +1,37 @@
+KINEMIX LH-05B1 — INSTALL NOTES
+
+Purpose
+-------
+Adds the TypeScript data contract for curriculum mapping. This phase defines
+types and schema constants only. It does not create populated mapping records,
+infer relationships, change existing article/lesson data, or modify routes.
+
+New files
+---------
+lib/curriculum-mapping/types.ts
+lib/curriculum-mapping/schema.ts
+lib/curriculum-mapping/index.ts
+
+Compatibility
+-------------
+- Uses stable domain/module/chapter IDs from LH-05A.
+- Represents knowledge articles and lessons as explicit content targets.
+- Keeps foundation, prerequisite and cross-domain relationships as separate
+  typed records for clear validation in later phases.
+- Does not alter either existing knowledge type system.
+- Does not change Next.js or Cloudflare build configuration.
+
+Known pilot references
+---------------------
+EL / EL-M01 / EL-M01-C01
+Article: EL-KB-M01-001
+Lesson: EL-M01-C01-L01
+Foundation: F04 / F04.1
+
+These are reference constants only. They do not assert that the article is
+published or that a relationship has been reviewed and verified.
+
+Next phase
+----------
+LH-05B2 will introduce mapping data and validation against the actual LH-05A
+inventory. Keep all links explicit and reviewable.
