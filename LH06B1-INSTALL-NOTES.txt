@@ -1,0 +1,46 @@
+KINEMIX LH-06B1 — INSTALL NOTES
+
+Purpose
+-------
+Adds the canonical TypeScript data contract for local-first learner progress.
+
+Files added
+-----------
+lib/learner-progress/types.ts
+lib/learner-progress/schema.ts
+lib/learner-progress/index.ts
+
+Scope
+-----
+- Learner profile and preferences
+- Domain/module/pathway/lesson enrollment
+- Resource progress and resume position
+- Assessment attempt summary
+- Personal learning goals
+- Achievement definitions and earned achievements
+- Learning activity history
+- Versioned learner progress state container
+
+Important boundaries
+--------------------
+- No authentication or account service is added.
+- No localStorage access or persistence code is added in B1.
+- No dashboard or UI is added in B1.
+- No progress is fabricated or pre-populated.
+- Local browser storage is the approved initial direction; storage mechanics
+  are scheduled for later phases.
+- Progress remains private by default.
+- IDs from existing curriculum, lessons, pathways and articles are referenced;
+  this phase does not change those identifiers.
+- Achievement definitions are types only; criteria evaluation is later work.
+
+Compatibility
+-------------
+Uses the existing TypeScript configuration and does not add dependencies or
+modify package.json. Import from '@/lib/learner-progress' if the project's
+path alias is configured, or use a relative import.
+
+Validation
+----------
+This phase establishes compile-time types and constants. Runtime validation,
+storage safety, migrations and data-integrity tests are scheduled for B2/B3.
